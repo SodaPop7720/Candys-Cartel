@@ -1,0 +1,1591 @@
+package;
+
+import InitialState;
+import MenuState;
+import VhsShader;
+
+import flixel.FlxCamera;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.FlxState;
+import flixel.graphics.frames.FlxAtlasFrames;
+import flixel.group.FlxGroup.FlxTypedGroup;
+import flixel.math.FlxMath;
+import flixel.sound.FlxSound;
+import flixel.text.FlxText;
+import flixel.text.FlxText.FlxTextBorderStyle;
+import flixel.tweens.FlxTween;
+import flixel.ui.FlxBar;
+import flixel.util.FlxColor;
+import flixel.util.FlxStringUtil;
+import flixel.util.FlxTimer;
+
+import openfl.filters.ShaderFilter;
+
+class PlayState extends FlxState
+{
+	var camCamera:FlxCamera;
+	var camUI:FlxCamera;
+
+	var camShader:VhsShader;
+
+	var office:FlxSprite;
+    var curTimeTxt:FlxText;
+    var moneyTxt:FlxText;
+    var temperatureTxt:FlxText;
+    var powerTxt:FlxText;
+
+	var camButtons:FlxTypedGroup<FlxSprite>;
+	var dollars:FlxTypedGroup<FlxSprite>;
+
+	var cams:FlxSprite;
+    var camNameTxt:FlxText;
+    var sysNameTxt:FlxText;
+	var camLayout:FlxSprite;
+	
+	var shopburger:FlxSprite;
+    var shopburgerprice:FlxText;
+	var shopweed:FlxSprite;
+    var shopweedprice:FlxText;
+	
+	var candy:FlxSprite;
+	var chester:FlxSprite;
+	var scrapbaby:FlxSprite;
+	var toyfreddy:FlxSprite;
+	var mrhugs:FlxSprite;
+	var vinnie:FlxSprite;
+	var bonnie:FlxSprite;
+	var bonnieOffice:FlxSprite;
+	var bonnieOfficeHitboxL:FlxSprite;
+	var bonnieOfficeHitboxR:FlxSprite;
+	var elchip:FlxSprite;
+	var elchipMusic:FlxSound;
+    var ffoxy:FlxText;
+	var lolbit:FlxSprite;
+	var lolbitNoise:FlxSound;
+	var springtrap:FlxSprite;
+	var springtrapOffice:FlxSprite;
+	var springtrapOfficeHitboxR:FlxSprite;
+	var gfreddy:FlxSprite;
+
+	var camSystemButton:FlxSprite;
+	var ventSystemButton:FlxSprite;
+	var lureButton:FlxSprite;
+	var musicButton:FlxSprite;
+	var musicBar:FlxBar;
+	var snareButton:FlxSprite;
+	
+	var leftSnare:FlxSprite;
+	var rightSnare:FlxSprite;
+
+	var ldoorHitbox:FlxSprite;
+	var rdoorHitbox:FlxSprite;
+	var windowHitbox:FlxSprite;
+
+	var panel:FlxSprite;
+	var monitor:FlxSprite;
+
+	override public function create()
+	{
+		camCamera = new FlxCamera(0, 0, FlxG.width, FlxG.height);
+		camCamera.bgColor = 0;
+		FlxG.cameras.add(camCamera, false);
+		camCamera.visible = false;
+		
+		camUI = new FlxCamera(0, 0, FlxG.width, FlxG.height);
+		camUI.bgColor = 0;
+		FlxG.cameras.add(camUI, false);
+		
+		camShader = new VhsShader();
+		camCamera.filters = [new ShaderFilter(camShader)];
+
+		office = new FlxSprite(-120, -2160).loadGraphic('assets/images/Office.png');
+		office.updateHitbox();
+		add(office);
+
+		bonnieOffice = new FlxSprite(-120, 0).loadGraphic('assets/images/characters/bonnie/LVent.png');
+		bonnieOffice.updateHitbox();
+		bonnieOffice.visible = false;
+		add(bonnieOffice);
+
+		springtrapOffice = new FlxSprite(-120, 0).loadGraphic('assets/images/characters/springtrap/RVent.png');
+		springtrapOffice.updateHitbox();
+		springtrapOffice.visible = false;
+		add(springtrapOffice);
+		
+		bonnieOfficeHitboxL = new FlxSprite(130, 200).makeGraphic(120, 100, FlxColor.RED);
+		bonnieOfficeHitboxL.updateHitbox();
+		bonnieOfficeHitboxL.alpha = 0;
+		add(bonnieOfficeHitboxL);
+		
+		bonnieOfficeHitboxR = new FlxSprite(930, 200).makeGraphic(120, 100, FlxColor.RED);
+		bonnieOfficeHitboxR.updateHitbox();
+		bonnieOfficeHitboxR.alpha = 0;
+		add(bonnieOfficeHitboxR);
+		
+		springtrapOfficeHitboxR = new FlxSprite(930, 200).makeGraphic(120, 100, FlxColor.RED);
+		springtrapOfficeHitboxR.updateHitbox();
+		springtrapOfficeHitboxR.alpha = 0;
+		add(springtrapOfficeHitboxR);
+
+		scrapbaby = new FlxSprite(600, 200).loadGraphic('assets/images/characters/scrapbaby/Yeah.png');
+		scrapbaby.scale.set(0.8, 0.8);
+		scrapbaby.updateHitbox();
+		scrapbaby.visible = false;
+		if(InitialState.aiLevels[3] > 0) add(scrapbaby);
+		
+		toyfreddy = new FlxSprite(0, 150).loadGraphic('assets/images/characters/toyfreddy/Yeah.png');
+		toyfreddy.scale.set(0.54, 0.54);
+		toyfreddy.updateHitbox();
+		toyfreddy.visible = false;
+		if(InitialState.aiLevels[4] > 0) add(toyfreddy);
+		
+		gfreddy = new FlxSprite().loadGraphic('assets/images/characters/gfreddy/Yeah.png');
+		gfreddy.updateHitbox();
+		gfreddy.visible = false;
+		gfreddy.alpha = MenuState.rehabOn ? 1 : 0.5;
+		if(MenuState.rehabOn) 
+		{
+			gfreddy.loadGraphic('assets/images/characters/gfreddy/Rehab.png');
+		}
+		if(InitialState.aiLevels[13] > 0 && !MenuState.rehabOn) add(gfreddy);
+		
+		mrhugs = new FlxSprite(-350, 150).loadGraphic('assets/images/characters/mrhugs/Yeah.png');
+		mrhugs.scale.set(0.9, 0.9);
+		mrhugs.updateHitbox();
+		mrhugs.visible = false;
+		if(InitialState.aiLevels[5] > 0) add(mrhugs);
+		
+		vinnie = new FlxSprite().loadGraphic('assets/images/characters/vinnie/Yeah.png');
+		if(MenuState.rehabOn) vinnie.scale.set(0.15, 0.15); else vinnie.scale.set(0.2, 0.2);
+		vinnie.updateHitbox();
+		if(InitialState.aiLevels[6] > 0) add(vinnie);
+
+		if(MenuState.rehabOn) add(gfreddy);
+
+		monitor = new FlxSprite().loadGraphic('assets/images/Monitor.png');
+		monitor.frames = FlxAtlasFrames.fromSparrow('assets/images/Monitor.png', 'assets/images/Monitor.xml');
+		monitor.animation.addByPrefix('flip', 'flip', 24, false);
+		monitor.updateHitbox();
+		monitor.visible = false;
+		add(monitor);
+
+		cams = new FlxSprite().loadGraphic('assets/images/cams/Stage.png');
+		cams.updateHitbox();
+		cams.cameras = [camCamera];
+		add(cams);
+		
+		shopburger = new FlxSprite(100, 100).loadGraphic('assets/images/burger.png');
+		shopburger.scale.set(0.1, 0.1);
+		shopburger.updateHitbox();
+		shopburger.cameras = [camCamera];
+		add(shopburger);
+		
+		shopburgerprice = new FlxText(100, 70, 200, "$15");
+		shopburgerprice.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		shopburgerprice.borderSize = 2;
+		shopburgerprice.cameras = [camCamera];
+		add(shopburgerprice);
+
+		chester = new FlxSprite().loadGraphic('assets/images/characters/chester/Phase1.png');
+		chester.updateHitbox();
+		chester.cameras = [camCamera];
+		if(InitialState.aiLevels[2] > 0) add(chester);
+
+		candy = new FlxSprite().loadGraphic('assets/images/characters/candy/Stage.png');
+		candy.updateHitbox();
+		candy.cameras = [camCamera];
+		if(InitialState.aiLevels[0] > 0) add(candy);
+		
+		ffoxy = new FlxText(100, 400, 600, "");
+		ffoxy.setFormat("assets/fonts/OCRAEXT.TTF", 40, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		ffoxy.borderSize = 3;
+		ffoxy.cameras = [camCamera];
+		add(ffoxy);
+
+		dollars = new FlxTypedGroup();
+		dollars.cameras = [camCamera];
+		add(dollars);
+
+		for(i in 0...7)
+		{
+			var dollHair:FlxSprite = new FlxSprite().loadGraphic('assets/images/dollar.png');
+			dollars.add(dollHair);
+		}
+
+		camLayout = new FlxSprite().loadGraphic('assets/images/mapLayout.png');
+		camLayout.updateHitbox();
+		camLayout.screenCenter();
+		camLayout.cameras = [camCamera];
+		add(camLayout);
+		
+		camNameTxt = new FlxText(800, 280, 400, "STAGE");
+		camNameTxt.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left");
+		camNameTxt.cameras = [camCamera];
+		add(camNameTxt);
+		
+		sysNameTxt = new FlxText(800, 240, 450, "AC");
+		sysNameTxt.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "right");
+		sysNameTxt.cameras = [camCamera];
+		add(sysNameTxt);
+
+		camSystemButton = new FlxSprite(1060, 80).loadGraphic('assets/images/camButton.png');
+		camSystemButton.updateHitbox();
+		camSystemButton.cameras = [camCamera];
+		add(camSystemButton);
+
+		ventSystemButton = new FlxSprite(1060, 160).loadGraphic('assets/images/ventButton.png');
+		ventSystemButton.updateHitbox();
+		ventSystemButton.cameras = [camCamera];
+		add(ventSystemButton);
+		
+		lureButton = new FlxSprite(670, 320).loadGraphic('assets/images/lureButton.png');
+		lureButton.updateHitbox();
+		lureButton.cameras = [camCamera];
+		add(lureButton);
+		
+		musicButton = new FlxSprite(670, 390).loadGraphic('assets/images/musicButton.png');
+		musicButton.updateHitbox();
+		musicButton.cameras = [camCamera];
+		add(musicButton);
+
+		musicBar = new FlxBar(670, 460, LEFT_TO_RIGHT, 85, 15, this, 'musicHealth', 0, 15);
+		musicBar.createFilledBar(FlxColor.BLACK, FlxColor.WHITE);
+		musicBar.cameras = [camCamera];
+		add(musicBar);
+
+		snareButton = new FlxSprite(670, 320).loadGraphic('assets/images/snareButton.png');
+		snareButton.updateHitbox();
+		snareButton.cameras = [camCamera];
+		add(snareButton);
+		
+		camButtons = new FlxTypedGroup();
+		camButtons.cameras = [camCamera];
+		add(camButtons);
+
+		createCamButton(770, 320, 0);
+		createCamButton(930, 320, 1);
+		createCamButton(1090, 320, 2);
+		createCamButton(770, 490, 3);
+		createCamButton(930, 490, 4);
+		createCamButton(1090, 490, 5);
+		createCamButton(670, 560, 6);
+		createCamButton(770, 560, 7);
+		createCamButton(930, 560, 8);
+		createCamButton(1090, 560, 9);
+		createCamButton(1190, 560, 10);
+		createCamButton(770, 650, 11);
+		createCamButton(1090, 650, 12);
+
+		bonnie = new FlxSprite(970 - 25, 340 - 30).loadGraphic('assets/images/characters/bonnie/Yeah.png');
+		bonnie.updateHitbox();
+		bonnie.cameras = [camCamera];
+		if(InitialState.aiLevels[7] > 0) add(bonnie);
+		
+		springtrap = new FlxSprite(970 - 25, 340 - 30).loadGraphic('assets/images/characters/springtrap/Yeah.png');
+		springtrap.updateHitbox();
+		springtrap.cameras = [camCamera];
+		if(InitialState.aiLevels[12] > 0) add(springtrap);
+		
+		leftSnare = new FlxSprite(910, 650).makeGraphic(10, 49, FlxColor.RED);
+		leftSnare.updateHitbox();
+		leftSnare.alpha = 0.5;
+		leftSnare.cameras = [camCamera];
+		add(leftSnare);
+
+		rightSnare = new FlxSprite(1004, 650).makeGraphic(10, 49, FlxColor.RED);
+		rightSnare.updateHitbox();
+		rightSnare.alpha = 0.5;
+		rightSnare.cameras = [camCamera];
+		add(rightSnare);
+
+		ldoorHitbox = new FlxSprite(130, 330).makeGraphic(120, 250, FlxColor.RED);
+		ldoorHitbox.updateHitbox();
+		ldoorHitbox.alpha = 0;
+		add(ldoorHitbox);
+		
+		rdoorHitbox = new FlxSprite(940, 330).makeGraphic(120, 250, FlxColor.RED);
+		rdoorHitbox.updateHitbox();
+		rdoorHitbox.alpha = 0;
+		add(rdoorHitbox);
+		
+		windowHitbox = new FlxSprite(470, 290).makeGraphic(260, 130, FlxColor.RED);
+		windowHitbox.updateHitbox();
+		windowHitbox.alpha = 0;
+		add(windowHitbox);
+
+		moneyTxt = new FlxText(20, 20, 1280, "$0");
+		moneyTxt.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left");
+		moneyTxt.cameras = [camUI];
+		add(moneyTxt);
+
+		temperatureTxt = new FlxText(20, 670, 1280, "60°F");
+		temperatureTxt.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left");
+		temperatureTxt.cameras = [camUI];
+		add(temperatureTxt);
+
+		curTimeTxt = new FlxText(0, 20, 1280, "0:00.00");
+		curTimeTxt.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "center");
+		curTimeTxt.cameras = [camUI];
+		add(curTimeTxt);
+
+		powerTxt = new FlxText(-20, 20, 1280, "Power Left: 100%");
+		powerTxt.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "right");
+		powerTxt.cameras = [camUI];
+		add(powerTxt);
+
+		panel = new FlxSprite(60, 630).loadGraphic('assets/images/Panel.png');
+		panel.updateHitbox();
+		panel.cameras = [camUI];
+		add(panel);
+		
+		lolbit = new FlxSprite().loadGraphic('assets/images/characters/lolbit/BetterThanFrickbearsLolbit.png');
+		lolbit.scale.set(0.5, 0.5);
+		lolbit.updateHitbox();
+		lolbit.screenCenter();
+		lolbit.visible = false;
+		lolbit.cameras = [camUI];
+		add(lolbit);
+
+		lolbitNoise = FlxG.sound.load('assets/sounds/lolbit.ogg', 1, true);
+		
+		elchip = new FlxSprite().loadGraphic('assets/images/characters/elchip/0.png');
+		elchip.updateHitbox();
+		elchip.screenCenter();
+		elchip.visible = false;
+		elchip.cameras = [camUI];
+		add(elchip);
+
+		elchipMusic = FlxG.sound.load('assets/sounds/elchip.ogg', 1, true);
+
+		if (FlxG.sound.music == null) FlxG.sound.playMusic('assets/sounds/ambience.ogg', 0.7, true);
+
+		if(MenuState.rehabOn)
+		{
+			FlxG.camera.color = FlxColor.RED;
+			camCamera.color = FlxColor.RED;
+			camUI.color = FlxColor.RED;
+		}
+
+		super.create();
+
+		camUI.flash(FlxColor.BLACK, 2);
+	}
+
+	function createCamButton(x:Float, y:Float, id:Int)
+	{
+		var camButton:FlxSprite = new FlxSprite(x, y).loadGraphic('assets/images/mapButton.png');
+		camButton.updateHitbox();
+		camButton.ID = id;
+		camButtons.add(camButton);
+	}
+
+	var canClick = true;
+	var flipIt = true;
+	var curState = 'office';
+
+	var curCam = 1;
+	var curTime = 0.0;
+	var power = 100.0;
+	var money = 0;
+	var temp = 60.0;
+
+	var musicHealth = 15;
+	var trueMusicHealth = 1500.0;
+
+	var curVent = 0;
+	
+	var viewingVents = false;
+	var sysActive = 1;
+
+	var camNames = [
+		"STORAGE",
+		"STAGE",
+		"LAB",
+		"CHESTER'S ROOM",
+		"7/11",
+		"PUPPET BOX",
+		"BONES' DORM",
+		"FUNTIME COVE",
+		"WINDER",
+		"OTHER COVE",
+		"THE STASH",
+		"LEFT HALL",
+		"RIGHT HALL"
+	];
+
+	var sysNames = [
+		"AC",
+		"HEATER",
+		"GENERATOR"
+	];
+
+	var possibleVentLocationsX = [
+		800,
+		960,
+		1120,
+		800,
+		1120,
+		800,
+		960,
+		1120,
+		800,
+		900,
+		1020,
+		1120
+	];
+
+	var possibleVentLocationsY = [
+		340,
+		340,
+		340,
+		510,
+		510,
+		590,
+		590,
+		590,
+		670,
+		670,
+		670,
+		670
+	];
+
+	var ldoorClosed = false;
+	var rdoorClosed = false;
+	var windowClosed = false;
+
+	var hasBurger = false;
+	var hasWeed = false;
+
+	var luredCam = -1;
+	var lureTimer = 0.0;
+
+	public static var whoKilledU = 0;
+
+	var candyCam = 1;
+	var candyStashed = false;
+	var candyIntervalTimer = 0.0;
+	var candyKillTimer = 0.0;
+	
+	var freddyAttackTimer = 0.0;
+	var freddyKillTimer = 0.0;
+	var freddyDoor = 0;
+	var freddyRunning = false;
+	var freddyGoingAround = false;
+	
+	var chesterCam = 3;
+	var chesterPhase = 1;
+	var chesterIntervalTimer = 0.0;
+	var chesterKillTimer = 0.0;
+
+	var scrapbabyIntervalTimer = 0.0;
+	var scrapbabyKillTimer = 0.0;
+
+	var toyfreddyIntervalTimer = 0.0;
+	var toyfreddyKillTimer = 0.0;
+	
+	var mrhugsIntervalTimer = 0.0;
+	var mrHugsEvil = false;
+	
+	var vinnieTimer = 0.0;
+	var vinnieAnger = 0.0;
+
+	var bonnieLocation = 1;
+	var bonnieIntervalTimer = 0.0;
+	var bonnieKillTimer = 0.0;
+	var bonnieLVent = false;
+	var bonnieRVent = false;
+	
+	var elchipIntervalTimer = 0.0;
+
+	var ffoxyTime = MenuState.rehabOn ? 1 : FlxG.random.int(1, 3);
+
+	var lolbitIntervalTimer = 0.0;
+	var lolbitLPressed = false;
+	var lolbitOPressed = false;
+	
+	var springtrapLocation = 1;
+	var springtrapIntervalTimer = 0.0;
+	var springtrapKillTimer = 0.0;
+	var springtrapRVent = false;
+	
+	var gfreddyIntervalTimer = 0.0;
+	var gfreddyKillTimer = 0.0;
+	var gfreddyInOffice = false;
+
+	override public function update(elapsed:Float)
+	{
+		curTime += elapsed;
+		curTimeTxt.text = FlxStringUtil.formatTime(curTime, true);
+
+		if(FlxG.mouse.justPressed && canClick && curState == 'office')
+		{
+			if(FlxG.mouse.overlaps(ldoorHitbox) || FlxG.mouse.overlaps(windowHitbox) || FlxG.mouse.overlaps(rdoorHitbox))
+			{
+				FlxG.sound.play("assets/sounds/door.ogg");
+			}
+
+			if(FlxG.mouse.overlaps(ldoorHitbox))
+			{
+				office.y = 0;
+				ldoorClosed = true;
+			}
+			else if(FlxG.mouse.overlaps(rdoorHitbox))
+			{
+				office.y = -1440;
+				rdoorClosed = true;
+			}
+			else if(FlxG.mouse.overlaps(windowHitbox))
+			{
+				office.y = -720;
+				windowClosed = true;
+			}
+		}
+
+		if(FlxG.mouse.pressed && canClick && curState == 'office')
+		{
+			if(!FlxG.mouse.overlaps(ldoorHitbox) && !FlxG.mouse.overlaps(windowHitbox) && !FlxG.mouse.overlaps(rdoorHitbox))
+			{
+				ldoorClosed = false;
+				rdoorClosed = false;
+				windowClosed = false;
+				office.y = -2160;
+			}
+		}
+
+		if(FlxG.mouse.released && curState == 'office')
+		{
+			ldoorClosed = false;
+			rdoorClosed = false;
+			windowClosed = false;
+			office.y = -2160;
+		}
+
+		if(FlxG.mouse.overlaps(panel))
+		{
+			if(canClick && flipIt)
+			{
+				FlxG.sound.play("assets/sounds/flip.ogg");
+				canClick = false;
+				monitor.visible = true;
+
+				if(curState == 'office')
+				{
+					monitor.animation.play('flip', true, true);
+					curState = '';
+					new FlxTimer().start(0.33, function(_) {
+						showCamShit();
+						createMoney();
+						curState = 'monitor';
+						canClick = true;
+					});
+				}
+				if(curState == 'monitor')
+				{
+					showCamShit();
+					monitor.animation.play('flip', true);
+					curState = '';
+					new FlxTimer().start(0.33, function(_) {
+						curState = 'office';
+						canClick = true;
+					});
+				}
+			}
+
+			flipIt = false;
+		}
+		else
+		{
+			flipIt = true;
+		}
+
+		camButtons.forEach(function(shit:FlxSprite) 
+		{
+			if(curState == 'monitor' && !viewingVents && FlxG.mouse.overlaps(shit) && FlxG.mouse.justPressed && canClick)
+			{
+				curCam = shit.ID;
+				camNameTxt.text = camNames[curCam];
+				FlxG.sound.play("assets/sounds/cam.ogg");
+				
+				createMoney();
+
+				switch(curCam)
+				{
+					case 0: cams.loadGraphic('assets/images/cams/Storage.png');
+					case 1: cams.loadGraphic('assets/images/cams/Stage.png');
+					case 2: cams.loadGraphic('assets/images/cams/Lab.png');
+					case 3: cams.loadGraphic('assets/images/cams/Chester.png');
+					case 4: cams.loadGraphic('assets/images/cams/711.png');
+					case 5: cams.loadGraphic('assets/images/cams/Box.png');
+					case 6: cams.loadGraphic('assets/images/cams/Bones.png');
+					case 7: cams.loadGraphic('assets/images/cams/Cove.png');
+					case 8: cams.loadGraphic('assets/images/cams/Winder.png');
+					case 9: cams.loadGraphic('assets/images/cams/Freddy.png');
+					case 10: cams.loadGraphic('assets/images/cams/Stash.png');
+					case 11: cams.loadGraphic('assets/images/cams/LeftHall.png');
+					case 12: cams.loadGraphic('assets/images/cams/RightHall.png');
+				}
+			}
+		});
+
+		candyStuff(elapsed);
+		freddyStuff(elapsed);
+		chesterStuff(elapsed);
+		scrapbabyStuff(elapsed);
+		toyfreddyStuff(elapsed);
+		mrhugsStuff(elapsed);
+		vinnieStuff(elapsed);
+		bonnieStuff(elapsed);
+		elchipStuff(elapsed);
+		marionetteStuff(elapsed);
+		ffoxyStuff(elapsed);
+		lolbitStuff(elapsed);
+		springtrapStuff(elapsed);
+		gfreddyStuff(elapsed);
+
+		dollars.forEach(function(shit:FlxSprite) 
+		{
+			if(curState == 'monitor' && !viewingVents && FlxG.mouse.overlaps(shit) && FlxG.mouse.justPressed && canClick)
+			{
+				FlxG.sound.play("assets/sounds/money.ogg", 0.7);
+
+				shit.x = -200;
+				money += 1;
+			}
+		});
+		moneyTxt.text = "$" + money;
+		
+		if(FlxG.mouse.justPressed && canClick && curState == 'monitor' && !viewingVents && FlxG.mouse.overlaps(lureButton) && lureTimer <= 0)
+		{
+			luredCam = curCam;
+			lureTimer = 10;
+		}
+		lureTimer -= elapsed;
+		if(lureTimer <= 0) luredCam = -1;
+
+		if(curState == 'monitor' && FlxG.mouse.overlaps(shopburger) && FlxG.mouse.justPressed && canClick && shopburger.visible)
+		{
+			if(money < 15)
+			{
+				FlxG.sound.play("assets/sounds/notEnough.ogg");
+			}
+			else
+			{
+				FlxG.sound.play("assets/sounds/buy.ogg");
+				FlxG.sound.play("assets/sounds/buy.ogg");
+				money -= 15;
+				hasBurger = true;
+			}
+		}
+
+		if(curState == 'monitor' && FlxG.mouse.overlaps(camSystemButton) && FlxG.mouse.justPressed && canClick)
+		{
+			FlxG.sound.play("assets/sounds/cam.ogg");
+			viewingVents = false;
+		}
+
+		if(curState == 'monitor' && FlxG.mouse.overlaps(ventSystemButton) && FlxG.mouse.justPressed && canClick)
+		{
+			FlxG.sound.play("assets/sounds/cam.ogg");
+			viewingVents = true;
+		}
+		
+		if(curState == 'monitor' && viewingVents && FlxG.mouse.overlaps(snareButton) && FlxG.mouse.justPressed && canClick)
+		{
+			FlxG.sound.play("assets/sounds/cam.ogg");
+			curVent += 1;
+			if(curVent > 1)
+				curVent = 0;
+		}
+
+		if(curVent == 0)
+		{
+			leftSnare.alpha = 1;
+			rightSnare.alpha = 0.5;
+		}
+		else
+		{
+			leftSnare.alpha = 0.5;
+			rightSnare.alpha = 1;
+		}
+
+		if(viewingVents)
+		{
+			bonnie.alpha = 0.67;
+			springtrap.alpha = 0.67;
+
+			camButtons.visible = false;
+			cams.visible = false;
+			camNameTxt.visible = false;
+			ffoxy.visible = false;
+			dollars.visible = false;
+
+			shopburger.visible = false;
+    		shopburgerprice.visible = false;
+
+			lureButton.visible = false;
+			musicButton.visible = false;
+			musicBar.visible = false;
+			snareButton.visible = true;
+
+			leftSnare.visible = true;
+			rightSnare.visible = true;
+		}
+		else
+		{
+			bonnie.alpha = 0;
+			springtrap.alpha = 0;
+
+			camButtons.visible = true;
+			cams.visible = true;
+			camNameTxt.visible = true;
+			if(curCam == 7) ffoxy.visible = true; else ffoxy.visible = false;
+			dollars.visible = true;
+
+			if(curCam == 4) shopburger.visible = true; else shopburger.visible = false;
+    		if(curCam == 4) shopburgerprice.visible = true; else shopburgerprice.visible = false;
+			
+			if(lureTimer > 0) lureButton.visible = false; else lureButton.visible = true;
+			if(curCam == 5) musicButton.visible = true; else musicButton.visible = false;
+			if(curCam == 5) musicBar.visible = true; else musicBar.visible = false;
+			snareButton.visible = false;
+			
+			leftSnare.visible = false;
+			rightSnare.visible = false;
+		}
+
+		if(FlxG.keys.justPressed.ONE)
+			sysActive = 1;
+		if(FlxG.keys.justPressed.TWO)
+			sysActive = 2;
+		if(FlxG.keys.justPressed.THREE)
+			sysActive = 3;
+		
+		sysNameTxt.text = sysNames[sysActive - 1];
+		
+		switch(sysActive)
+		{
+			case 1:
+				temp -= elapsed * .5;
+				if(temp < 60.0)
+					temp = 60.0;
+			case 2:
+				temp += elapsed;
+			case 3:
+				power += elapsed * .5;
+				if(power > 100.0)
+					power = 100.0;
+
+				temp += elapsed * .5;
+		}
+		if(temp > 120.0)
+			temp = 120.0;
+
+		temperatureTxt.text = Math.round(temp) + "°F";
+
+		if(curState == 'monitor')
+		{
+			power -= elapsed * .5;
+		}
+		powerTxt.text = "Power Left: " + Math.round(power) + "%";
+		
+		if(FlxG.keys.justPressed.F2)
+			FlxG.switchState(PlayState.new);
+
+		super.update(elapsed);
+		camShader.update(elapsed);
+
+		if(curTime > 360)
+			FlxG.switchState(WinState.new);
+	}
+
+	function showCamShit()
+	{
+		camCamera.visible = !camCamera.visible;
+	}
+	
+	function candyStuff(elapsed:Float)
+	{
+		if(MenuState.rehabOn && !candyStashed)
+		{
+			candyStashed = true;
+		}
+
+		if(candyCam == 8 || candyCam == 11 || candyCam == 12)
+		{
+			candyKillTimer += elapsed;
+
+			switch(candyCam)
+			{
+				case 8: 
+					if(windowClosed) 
+					{
+						candyKillTimer = 0;
+						FlxG.sound.play("assets/sounds/bonk.ogg");
+						candyCam = 1; 
+						
+						money += 1;
+					}
+				case 11: 
+					if(ldoorClosed) 
+					{
+						candyKillTimer = 0;
+						FlxG.sound.play("assets/sounds/bonk.ogg");
+						candyCam = 1; 
+
+						money += 1;
+					}
+				case 12: 
+					if(rdoorClosed) 
+					{
+						candyKillTimer = 0;
+						FlxG.sound.play("assets/sounds/bonk.ogg");
+						candyCam = 1; 
+						
+						money += 1;
+					}
+			}
+			if(candyKillTimer > 5) 
+			{
+				whoKilledU = 0;
+				FlxG.switchState(LoseState.new);
+			}
+		}
+
+		if(candyCam != 8 && candyCam != 11 && candyCam != 12)
+		{
+			var candyInterval = candyStashed ? 1.25 : 5;
+			candyIntervalTimer += elapsed;
+			if(candyIntervalTimer > candyInterval)
+			{
+				candyIntervalTimer = elapsed;
+
+				if(!candyStashed)
+				{
+					switch(candyCam)
+					{
+						case 0: 
+							if(luredCam == 1) candyCam = 1; 
+							if(luredCam == 3) candyCam = 3;
+						case 1: 
+							if(luredCam == 0) candyCam = 0; 
+							if(luredCam == 2) candyCam = 2;
+						case 2: 
+							if(luredCam == 1) candyCam = 1; 
+							if(luredCam == 5) candyCam = 5;
+						case 3: 
+							if(luredCam == 0) candyCam = 0; 
+							if(luredCam == 7) candyCam = 7;
+						case 5: 
+							if(luredCam == 2) candyCam = 2; 
+							if(luredCam == 9) candyCam = 9;
+						case 7: 
+							if(luredCam == 8) candyCam = 8; 
+							if(luredCam == 11) candyCam = 11;
+							if(luredCam == 3) candyCam = 3;
+						case 9: 
+							if(luredCam == 8) candyCam = 8; 
+							if(luredCam == 12) candyCam = 12;
+							if(luredCam == 5) candyCam = 5;
+							if(luredCam == 10) candyCam = 10;
+					}
+				}
+
+				if(FlxG.random.int(1, 60) < InitialState.aiLevels[0])
+				{
+					switch(candyCam)
+					{
+						case 0: 
+							if(FlxG.random.int(1, 2) == 1) 
+								candyCam = 1; 
+							else 
+								candyCam = 3;
+						case 1: 
+							if(FlxG.random.int(1, 2) == 1) 
+								candyCam = 0; 
+							else 
+								candyCam = 2;
+						case 2: 
+							if(FlxG.random.int(1, 2) == 1) 
+								candyCam = 1; 
+							else 
+								candyCam = 5;
+						case 3: 
+							if(FlxG.random.int(1, 2) == 1) 
+								candyCam = 0; 
+							else 
+								candyCam = 7;
+						case 5: 
+							if(FlxG.random.int(1, 2) == 1) 
+								candyCam = 2; 
+							else 
+								candyCam = 9;
+						case 7: 
+							if(FlxG.random.int(1, 3) == 1) 
+								candyCam = 8; 
+							else 
+							{
+								if(FlxG.random.int(1, 2) == 1) 
+									candyCam = 11;
+								else
+									candyCam = 3;
+							}
+						case 9: 
+							if(FlxG.random.int(1, 4) == 1) 
+								candyCam = 8; 
+							else 
+							{
+								if(FlxG.random.int(1, 3) == 1) 
+									candyCam = 12;
+								else
+								{
+									if(FlxG.random.int(1, 2) == 1) 
+										candyCam = 5;
+									else
+										candyCam = 10;
+								}
+							}
+						case 10: candyCam = 9; 
+					}
+				}
+			}
+		}
+		switch(candyCam)
+		{
+			case 0: candy.loadGraphic('assets/images/characters/candy/Storage.png');
+			case 1: candy.loadGraphic('assets/images/characters/candy/Stage.png');
+			case 2: candy.loadGraphic('assets/images/characters/candy/Lab.png');
+			case 3: candy.loadGraphic('assets/images/characters/candy/Chester.png');
+			case 5: candy.loadGraphic('assets/images/characters/candy/Box.png');
+			case 7: candy.loadGraphic('assets/images/characters/candy/Cove.png');
+			case 8: candy.loadGraphic('assets/images/characters/candy/Winder.png');
+			case 9: candy.loadGraphic('assets/images/characters/candy/Freddy.png');
+			case 10: candy.loadGraphic('assets/images/characters/candy/Stash.png');
+			case 11: candy.loadGraphic('assets/images/characters/candy/LeftHall.png');
+			case 12: candy.loadGraphic('assets/images/characters/candy/RightHall.png');
+		}
+
+		if(candyCam == 10 && !candyStashed)
+		{
+			candyStashed = true;
+		}
+		if(candyCam != curCam || viewingVents)
+		{
+			candy.visible = false;
+		}
+		else
+		{
+			candy.visible = true;
+		}
+	}
+
+	function freddyStuff(elapsed:Float)
+	{
+		freddyAttackTimer += elapsed;
+		if(freddyAttackTimer > 10) 
+		{
+			freddyAttackTimer = elapsed;
+			if(FlxG.random.int(1, 60) < InitialState.aiLevels[1])
+			{
+				freddyRunning = true;
+				freddyDoor = FlxG.random.int(0, 1);
+				if(freddyDoor == 0) FlxG.sound.play("assets/sounds/fofrunningleft.ogg"); else FlxG.sound.play("assets/sounds/fofrunningright.ogg");
+			}
+		}
+
+		if(freddyRunning)
+		{
+			freddyKillTimer += elapsed;
+		}
+
+		if(freddyKillTimer > 2) 
+		{
+			if(freddyDoor == 0)
+			{
+				if(!ldoorClosed)
+				{
+					whoKilledU = 1;
+					FlxG.switchState(LoseState.new);
+				}
+				else
+				{
+					FlxG.sound.play("assets/sounds/bonk.ogg");
+					money += 1;
+					freddyKillTimer = 0;
+					if(freddyGoingAround)
+					{
+						freddyGoingAround = false;
+						freddyRunning = false;
+					}
+					else
+					{
+						if(MenuState.rehabOn)
+						{
+							freddyGoingAround = true;
+							FlxG.sound.play("assets/sounds/fofrunningright.ogg");
+							freddyDoor = 1;
+						}
+						else
+						{
+							freddyRunning = false;
+						}
+					}
+				}
+			}
+			else
+			{
+				if(!rdoorClosed)
+				{
+					whoKilledU = 1;
+					FlxG.switchState(LoseState.new);
+				}
+				else
+				{
+					FlxG.sound.play("assets/sounds/bonk.ogg");
+					money += 1;
+					freddyKillTimer = 0;
+					if(freddyGoingAround)
+					{
+						freddyGoingAround = false;
+						freddyRunning = false;
+					}
+					else
+					{
+						if(MenuState.rehabOn)
+						{
+							freddyGoingAround = true;
+							FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
+							freddyDoor = 0;
+						}
+						else
+						{
+							freddyRunning = false;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	function chesterStuff(elapsed:Float)
+	{
+		if(chesterCam == 11 || chesterCam == 12)
+		{
+			chesterKillTimer += elapsed;
+
+			switch(chesterCam)
+			{
+				case 11: 
+					if(ldoorClosed) 
+					{
+						chesterKillTimer = 0;
+						if(!MenuState.rehabOn)
+						{
+							FlxG.sound.play("assets/sounds/bonk.ogg");
+							chesterCam = 3;
+							chesterPhase = 1;
+							
+							money += 1;
+						}
+					}
+				case 12: 
+					if(rdoorClosed) 
+					{
+						chesterKillTimer = 0;
+						if(!MenuState.rehabOn)
+						{
+							FlxG.sound.play("assets/sounds/bonk.ogg");
+							chesterCam = 3;
+							chesterPhase = 1;
+							
+							money += 1;
+						}
+					}
+			}
+			if(chesterKillTimer > 5) 
+			{
+				whoKilledU = 2;
+				FlxG.switchState(LoseState.new);
+			}
+		}
+
+		var chesterStalled = false;
+		if(curCam == 3 && !viewingVents && curState == 'monitor') chesterStalled = true;
+
+		if(chesterCam != 11 && chesterCam != 12)
+		{
+			chesterIntervalTimer += elapsed;
+			if(chesterIntervalTimer > 17)
+			{
+				chesterIntervalTimer = elapsed;
+				if(FlxG.random.int(1, 60) < InitialState.aiLevels[2] && !chesterStalled && chesterCam == 3)
+				{
+					chesterPhase += 1;
+					if(chesterPhase > 5) chesterCam = FlxG.random.int(11, 12);
+				}
+			}
+		}
+		switch(chesterCam)
+		{
+			case 3: chester.loadGraphic('assets/images/characters/chester/Phase' + chesterPhase + '.png');
+			case 11: chester.loadGraphic('assets/images/characters/chester/LeftHall.png');
+			case 12: chester.loadGraphic('assets/images/characters/chester/RightHall.png');
+		}
+
+		if(chesterCam != curCam || viewingVents)
+		{
+			chester.visible = false;
+		}
+		else
+		{
+			chester.visible = true;
+		}
+	}
+
+	function scrapbabyStuff(elapsed:Float)
+	{
+		if(curState == 'monitor')
+		{
+			scrapbabyIntervalTimer += elapsed;
+			if(scrapbabyIntervalTimer > 3)
+			{
+				scrapbabyIntervalTimer = elapsed;
+				if(FlxG.random.int(1, 60) < InitialState.aiLevels[3]) 
+				{
+					scrapbaby.visible = true;
+					FlxG.sound.play("assets/sounds/appear.ogg");
+				}
+			}
+		}
+
+		if(scrapbaby.visible && curState == 'office') scrapbabyKillTimer += elapsed;
+
+		if(FlxG.mouse.justPressed && canClick && curState == 'office' && FlxG.mouse.overlaps(scrapbaby) && scrapbaby.visible)
+		{
+			FlxG.sound.play("assets/sounds/shock.ogg");
+			scrapbaby.visible = false;
+			scrapbabyKillTimer = 0;
+			
+			money += 1;
+		}
+
+		if(MenuState.rehabOn && scrapbaby.visible && curState == 'office') power -= elapsed * 1.5;
+
+		if(scrapbabyKillTimer > 3) 
+		{
+			whoKilledU = 3;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function toyfreddyStuff(elapsed:Float)
+	{
+		var toyFreddyAppear = false;
+		if(toyfreddyIntervalTimer > 21 || MenuState.rehabOn) toyFreddyAppear = true;
+
+		toyfreddyIntervalTimer += elapsed;
+		if(toyFreddyAppear && !toyfreddy.visible)
+		{
+			toyfreddyIntervalTimer = elapsed;
+			if(FlxG.random.int(1, 60) < InitialState.aiLevels[4]) 
+			{
+				toyfreddy.visible = true;
+				FlxG.sound.play("assets/sounds/toyfreddy.ogg");
+			}
+		}
+
+		if(toyfreddy.visible) toyfreddyKillTimer += elapsed;
+
+		if(hasBurger)
+		{
+			toyfreddyKillTimer = 0;
+			toyfreddy.visible = false;
+			FlxG.sound.play("assets/sounds/toyfreddycleared.ogg");
+			hasBurger = false;
+		}
+
+		if(toyfreddyKillTimer > 30)
+		{
+			whoKilledU = 4;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function mrhugsStuff(elapsed:Float)
+	{
+		mrhugsIntervalTimer += elapsed;
+		if(mrhugsIntervalTimer > 5 && !mrhugs.visible)
+		{
+			mrhugsIntervalTimer = elapsed;
+			if(FlxG.random.int(1, 60) < InitialState.aiLevels[5]) 
+			{
+				if(MenuState.rehabOn && FlxG.random.int(1, 2) == 1) 
+				{
+					mrHugsEvil = true;
+					mrhugs.loadGraphic('assets/images/characters/mrhugs/Inverted.png');
+					FlxG.sound.play("assets/sounds/mrhugsevil.ogg");
+				} 
+				else 
+				{
+					mrHugsEvil = false;
+					mrhugs.loadGraphic('assets/images/characters/mrhugs/Yeah.png');
+					FlxG.sound.play("assets/sounds/mrhugs.ogg");
+				}
+
+				mrhugs.visible = true;
+			}
+		}
+
+		if(mrhugs.visible) mrhugs.x += elapsed * 100 * (InitialState.aiLevels[5] / 15);
+
+		if(FlxG.mouse.justPressed && canClick && curState == 'office' && FlxG.mouse.overlaps(mrhugs))
+		{
+			if(mrHugsEvil)
+			{
+				whoKilledU = 5;
+				FlxG.switchState(LoseState.new);
+			}
+			else
+			{
+				mrhugs.x = -350;
+				mrhugs.visible = false;
+							
+				money += 1;
+			}
+		}
+
+		if(mrhugs.x > 1500)
+		{
+			if(!mrHugsEvil)
+			{
+				whoKilledU = 5;
+				FlxG.switchState(LoseState.new);
+			}
+			else
+			{
+				mrhugs.x = -350;
+				mrhugs.visible = false;
+							
+				money += 1;
+			}
+		}
+	}
+
+	function vinnieStuff(elapsed:Float)
+	{
+		vinnieTimer += 1.5 * elapsed;
+		vinnieAnger += (InitialState.aiLevels[6] / 2) * elapsed;
+
+		vinnie.x = 580 + (Math.cos(vinnieTimer) * 300);
+        vinnie.y = 288 + (Math.sin(vinnieTimer * 2) * 200);
+
+		if(curState == 'office' && FlxG.mouse.overlaps(vinnie))
+		{
+			vinnieAnger -= 1;
+		}
+
+		if(vinnieAnger > 500)
+		{
+			whoKilledU = 6;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function bonnieStuff(elapsed:Float)
+	{
+		bonnie.x = possibleVentLocationsX[bonnieLocation] - 20;
+		bonnie.y = possibleVentLocationsY[bonnieLocation] - 30;
+
+		if(!bonnieLVent && !bonnieRVent)
+		{
+			bonnieIntervalTimer += elapsed;
+			if(bonnieIntervalTimer > 4)
+			{
+				bonnieIntervalTimer = elapsed;
+				if(FlxG.random.int(1, 60) < InitialState.aiLevels[7]) 
+				{
+					switch(bonnieLocation)
+					{
+						case 0: if(FlxG.random.int(1, 2) == 1) bonnieLocation = 1; else bonnieLocation = 3;
+						case 1: if(FlxG.random.int(1, 2) == 1) bonnieLocation = 0; else bonnieLocation = 2;
+						case 2: if(FlxG.random.int(1, 2) == 1) bonnieLocation = 1; else bonnieLocation = 4;
+						case 3: bonnieLocation = 5;
+						case 4: bonnieLocation = 7;
+						case 5: if(FlxG.random.int(1, 2) == 1) bonnieLocation = 6; else bonnieLocation = 8;
+						case 6: if(FlxG.random.int(1, 2) == 1) bonnieLocation = 5; else bonnieLocation = 7;
+						case 7: if(FlxG.random.int(1, 2) == 1) bonnieLocation = 6; else bonnieLocation = 11;
+						case 8: bonnieLocation = 9;
+						case 9: if(curVent == 0) {bonnieLocation = 1; FlxG.sound.play("assets/sounds/bonk.ogg"); money += 1;} else {bonnieLVent = true; bonnie.visible = false;}
+						case 10: if(curVent == 1) {bonnieLocation = 1; FlxG.sound.play("assets/sounds/bonk.ogg"); money += 1;} else {bonnieRVent = true; bonnie.visible = false;}
+						case 11: bonnieLocation = 10;
+					}
+				}
+			}
+		}
+
+		if(bonnieLVent)
+		{
+			bonnieKillTimer += elapsed;
+			bonnieOffice.visible = true;
+			bonnieOffice.loadGraphic('assets/images/characters/bonnie/LVent.png');
+		}
+		if(bonnieRVent)
+		{
+			bonnieKillTimer += elapsed;
+			bonnieOffice.visible = true;
+			bonnieOffice.loadGraphic('assets/images/characters/bonnie/RVent.png');
+		}
+
+		if(FlxG.mouse.justPressed && canClick && curState == 'office' && FlxG.mouse.overlaps(bonnieOfficeHitboxL) && bonnieLVent && bonnieOffice.visible)
+		{
+			FlxG.sound.play("assets/sounds/bonk.ogg");
+			bonnieOffice.visible = false;
+			bonnie.visible = true;
+			bonnieKillTimer = 0;
+			bonnieLocation = 1;
+			bonnieLVent = false;
+			
+			money += 1;
+		}
+		if(FlxG.mouse.justPressed && canClick && curState == 'office' && FlxG.mouse.overlaps(bonnieOfficeHitboxR) && bonnieRVent && bonnieOffice.visible)
+		{
+			FlxG.sound.play("assets/sounds/bonk.ogg");
+			bonnieOffice.visible = false;
+			bonnie.visible = true;
+			bonnieKillTimer = 0;
+			bonnieLocation = 1;
+			bonnieRVent = false;
+			
+			money += 1;
+		}
+
+		var timeTillBonnieDeath = MenuState.rehabOn ? 0 : 5;
+		if(bonnieKillTimer > timeTillBonnieDeath)
+		{
+			whoKilledU = 7;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+	
+	function elchipStuff(elapsed:Float)
+	{
+		elchipIntervalTimer += elapsed;
+		if(elchipIntervalTimer > 6)
+		{
+			elchipIntervalTimer = elapsed;
+			if(FlxG.random.int(1, 80) < InitialState.aiLevels[8] && !elchip.visible)
+			{
+				elchipMusic.play(true);
+				elchip.loadGraphic('assets/images/characters/elchip/' + FlxG.random.int(0, 2) + '.png');
+				elchip.visible = true;
+			}
+		}
+
+		if(FlxG.keys.justPressed.ENTER || FlxG.keys.justPressed.SPACE)
+		{
+			elchipMusic.stop();
+			elchip.visible = false;
+			money += 1;
+		}
+
+		if(elchip.visible && MenuState.rehabOn)
+		{
+			power -= elapsed * 3;
+		}
+	}
+
+	function marionetteStuff(elapsed:Float)
+	{
+		trueMusicHealth -= InitialState.aiLevels[9] * elapsed;
+		musicHealth = Math.ceil(trueMusicHealth / 100);
+		
+		if(FlxG.mouse.justPressed && canClick && FlxG.mouse.overlaps(musicButton) && musicButton.visible)
+		{
+			FlxG.sound.play("assets/sounds/cam.ogg");
+			trueMusicHealth = MenuState.rehabOn ? trueMusicHealth + 40 : 1500;
+		}
+
+		if(trueMusicHealth < 0)
+		{
+			whoKilledU = 9;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function ffoxyStuff(elapsed:Float)
+	{
+		if(InitialState.aiLevels[10] > 0)
+		{
+			if(ffoxyTime > 6) ffoxy.text = "Come see me at " + ffoxyTime + "am ;3"; else ffoxy.text = "";
+
+			if(curTime > (ffoxyTime * 60))
+			{
+				if(curCam == 7 && curState == 'monitor') 
+				{
+					ffoxyTime += MenuState.rehabOn ? 1 : 3;
+					money += 1;
+				}
+				else
+				{
+					whoKilledU = 10;
+					FlxG.switchState(LoseState.new);
+				}
+			}
+		}
+	}
+	
+	function lolbitStuff(elapsed:Float)
+	{
+		lolbitIntervalTimer += elapsed;
+		if(lolbitIntervalTimer > 7)
+		{
+			lolbitIntervalTimer = elapsed;
+			if(FlxG.random.int(1, 80) < InitialState.aiLevels[11] && !lolbit.visible)
+			{
+				lolbitNoise.play(true);
+				lolbit.visible = true;
+			}
+		}
+
+		if(lolbit.visible)
+		{
+			if(FlxG.keys.justPressed.L)
+			{
+				if(lolbitOPressed)
+				{
+					lolbitLPressed = false;
+					lolbitOPressed = false;
+
+					lolbitNoise.stop();
+					lolbit.visible = false;
+					money += 1;
+				}
+				else
+				{
+					lolbitLPressed = true;
+				}
+			}
+			if(FlxG.keys.justPressed.O && lolbitLPressed)
+			{
+				lolbitOPressed = true;
+			}
+
+			if(MenuState.rehabOn)
+			{
+				temp += elapsed * 3;
+			}
+		}
+	}
+
+	function springtrapStuff(elapsed:Float)
+	{
+		springtrap.x = possibleVentLocationsX[springtrapLocation] - 20;
+		springtrap.y = possibleVentLocationsY[springtrapLocation] - 30;
+
+		if(!springtrapRVent)
+		{
+			springtrapIntervalTimer += elapsed;
+			if(springtrapIntervalTimer > 8)
+			{
+				springtrapIntervalTimer = elapsed;
+				if(FlxG.random.int(1, 60) < InitialState.aiLevels[12]) 
+				{
+					switch(springtrapLocation)
+					{
+						case 0: springtrapLocation = 1;
+						case 1: springtrapLocation = 2;
+						case 2: springtrapLocation = 4;
+						case 4: springtrapLocation = 7;
+						case 7: springtrapLocation = 11;
+						case 10: if(curVent == 1 && !MenuState.rehabOn) {springtrapLocation = 1; FlxG.sound.play("assets/sounds/bonk.ogg"); money += 1;} else {springtrapRVent = true; springtrap.visible = false;}
+						case 11: springtrapLocation = 10;
+					}
+				}
+			}
+		}
+
+		if(springtrapRVent)
+		{
+			springtrapKillTimer += elapsed;
+			springtrapOffice.visible = true;
+		}
+
+		if(FlxG.mouse.justPressed && canClick && curState == 'office' && FlxG.mouse.overlaps(springtrapOfficeHitboxR) && springtrapRVent && springtrapOffice.visible)
+		{
+			FlxG.sound.play("assets/sounds/bonk.ogg");
+			springtrapOffice.visible = false;
+			springtrap.visible = true;
+			springtrapKillTimer = 0;
+			springtrapLocation = 1;
+			springtrapRVent = false;
+			
+			money += 1;
+		}
+
+		if(springtrapKillTimer > 5)
+		{
+			whoKilledU = 12;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function gfreddyStuff(elapsed:Float)
+	{
+		if(curState == 'monitor')
+		{
+			if(!gfreddyInOffice)
+			{
+				gfreddyIntervalTimer += elapsed;
+				if(gfreddyIntervalTimer > 2)
+				{
+					gfreddyIntervalTimer = elapsed;
+					if(FlxG.random.int(1, 100) < InitialState.aiLevels[13])
+					{
+						gfreddy.visible = true;
+					}
+				}
+			}
+		}
+		else
+		{
+			if(gfreddy.visible)
+			{
+				gfreddyInOffice = true;
+			}
+		}
+
+		if(gfreddyInOffice && curState == 'office')
+		{
+			gfreddyKillTimer = elapsed;
+		}
+		if(curState == 'monitor' && gfreddyInOffice)
+		{
+			gfreddyKillTimer = 0;
+			gfreddyInOffice = false;
+			gfreddy.visible = false;
+		}
+
+		if(gfreddyKillTimer > 3)
+		{
+			whoKilledU = 13;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function nightmareStuff(elapsed:Float)
+	{
+		
+	}
+
+	function createMoney()
+	{
+		dollars.forEach(function(shit:FlxSprite) 
+		{
+			shit.x = FlxG.random.int(50, 1100);
+			shit.y = FlxG.random.int(50, 600);
+
+			if(!FlxG.random.bool(20))
+				shit.x = -200;
+		});
+	}
+}
