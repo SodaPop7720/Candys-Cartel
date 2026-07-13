@@ -1,5 +1,6 @@
 package;
 
+import MenuState;
 import PlayState;
 import VhsShader;
 
@@ -52,8 +53,8 @@ class LoseState extends FlxState
 
 	override public function update(elapsed:Float)
 	{
-		if(FlxG.keys.justPressed.ENTER)
-			FlxG.switchState(PlayState.new);
+		if(FlxG.keys.justPressed.ENTER) FlxG.switchState(PlayState.new);
+		if(FlxG.keys.justPressed.ESCAPE) FlxG.switchState(MenuState.new);
 		
 		super.update(elapsed);
 		shader.update(elapsed);

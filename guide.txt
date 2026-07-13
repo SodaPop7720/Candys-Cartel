@@ -81,6 +81,10 @@ Golden Freddy on Gravity Coil:
 * He will randomly appear after flipping down cameras
 * Quickly flip the cameras back up to avoid his attack
 
+Nightmare on Nicotine:
+* It will appear at either door
+* Close the door when it appears or you hear its sound cue
+
 -- REHAB CHARACTERS --
 
 
@@ -129,3 +133,6 @@ Springtrap on Speed Coil:
 
 Golden Freddy on Gravity Coil:
 * He will obscure the entire office while he's active
+
+Nightmare on Nicotine:
+* It will be fully invisible, forcing you to rely on the sound cue

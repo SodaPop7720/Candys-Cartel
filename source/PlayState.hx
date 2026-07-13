@@ -67,6 +67,8 @@ class PlayState extends FlxState
 	var springtrapOffice:FlxSprite;
 	var springtrapOfficeHitboxR:FlxSprite;
 	var gfreddy:FlxSprite;
+	var nightmare:FlxSprite;
+	var chica:FlxSprite;
 
 	var camSystemButton:FlxSprite;
 	var ventSystemButton:FlxSprite;
@@ -102,6 +104,11 @@ class PlayState extends FlxState
 		office = new FlxSprite(-120, -2160).loadGraphic('assets/images/Office.png');
 		office.updateHitbox();
 		add(office);
+
+		nightmare = new FlxSprite(-120, 0).loadGraphic('assets/images/characters/nightmare/LDoor.png');
+		nightmare.updateHitbox();
+		nightmare.visible = false;
+		add(nightmare);
 
 		bonnieOffice = new FlxSprite(-120, 0).loadGraphic('assets/images/characters/bonnie/LVent.png');
 		bonnieOffice.updateHitbox();
@@ -139,6 +146,11 @@ class PlayState extends FlxState
 		toyfreddy.updateHitbox();
 		toyfreddy.visible = false;
 		if(InitialState.aiLevels[4] > 0) add(toyfreddy);
+		
+		chica = new FlxSprite().loadGraphic('assets/images/characters/chica/Yeah.png');
+		chica.updateHitbox();
+		chica.visible = false;
+		if(InitialState.aiLevels[15] > 0) add(chica);
 		
 		gfreddy = new FlxSprite().loadGraphic('assets/images/characters/gfreddy/Yeah.png');
 		gfreddy.updateHitbox();
@@ -186,6 +198,18 @@ class PlayState extends FlxState
 		shopburgerprice.borderSize = 2;
 		shopburgerprice.cameras = [camCamera];
 		add(shopburgerprice);
+		
+		shopweed = new FlxSprite(100, 260).loadGraphic('assets/images/weed.png');
+		shopweed.scale.set(0.15, 0.15);
+		shopweed.updateHitbox();
+		shopweed.cameras = [camCamera];
+		add(shopweed);
+		
+		shopweedprice = new FlxText(100, 230, 200, "$15");
+		shopweedprice.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		shopweedprice.borderSize = 2;
+		shopweedprice.cameras = [camCamera];
+		add(shopweedprice);
 
 		chester = new FlxSprite().loadGraphic('assets/images/characters/chester/Phase1.png');
 		chester.updateHitbox();
@@ -513,6 +537,13 @@ class PlayState extends FlxState
 	var gfreddyKillTimer = 0.0;
 	var gfreddyInOffice = false;
 
+	var nightmareIntervalTimer = 0.0;
+	var nightmareKillTimer = 0.0;
+	var nightmareDoor = 0;
+	
+	var chicaIntervalTimer = 0.0;
+	var chicaKillTimer = 0.0;
+
 	override public function update(elapsed:Float)
 	{
 		curTime += elapsed;
@@ -642,6 +673,8 @@ class PlayState extends FlxState
 		lolbitStuff(elapsed);
 		springtrapStuff(elapsed);
 		gfreddyStuff(elapsed);
+		nightmareStuff(elapsed);
+		chicaStuff(elapsed);
 
 		dollars.forEach(function(shit:FlxSprite) 
 		{
@@ -675,6 +708,21 @@ class PlayState extends FlxState
 				FlxG.sound.play("assets/sounds/buy.ogg");
 				money -= 15;
 				hasBurger = true;
+			}
+		}
+
+		if(curState == 'monitor' && FlxG.mouse.overlaps(shopweed) && FlxG.mouse.justPressed && canClick && shopweed.visible)
+		{
+			if(money < 15)
+			{
+				FlxG.sound.play("assets/sounds/notEnough.ogg");
+			}
+			else
+			{
+				FlxG.sound.play("assets/sounds/buy.ogg");
+				FlxG.sound.play("assets/sounds/buy.ogg");
+				money -= 15;
+				hasWeed = true;
 			}
 		}
 
@@ -722,6 +770,8 @@ class PlayState extends FlxState
 
 			shopburger.visible = false;
     		shopburgerprice.visible = false;
+			shopweed.visible = false;
+    		shopweedprice.visible = false;
 
 			lureButton.visible = false;
 			musicButton.visible = false;
@@ -744,6 +794,8 @@ class PlayState extends FlxState
 
 			if(curCam == 4) shopburger.visible = true; else shopburger.visible = false;
     		if(curCam == 4) shopburgerprice.visible = true; else shopburgerprice.visible = false;
+			if(curCam == 4) shopweed.visible = true; else shopweed.visible = false;
+    		if(curCam == 4) shopweedprice.visible = true; else shopweedprice.visible = false;
 			
 			if(lureTimer > 0) lureButton.visible = false; else lureButton.visible = true;
 			if(curCam == 5) musicButton.visible = true; else musicButton.visible = false;
@@ -1574,7 +1626,92 @@ class PlayState extends FlxState
 
 	function nightmareStuff(elapsed:Float)
 	{
-		
+		if(MenuState.rehabOn) nightmare.alpha = 0; else nightmare.alpha = 1;
+
+		nightmareIntervalTimer += elapsed;
+		if(nightmareIntervalTimer > 5) 
+		{
+			nightmareIntervalTimer = elapsed;
+			if(FlxG.random.int(1, 60) < InitialState.aiLevels[14])
+			{
+				nightmareDoor = FlxG.random.int(0, 1);
+				nightmare.visible = true;
+				if(nightmareDoor == 0) 
+				{
+					FlxG.sound.play("assets/sounds/nightmareleft.ogg");
+					nightmare.loadGraphic('assets/images/characters/nightmare/LDoor.png');
+				}
+				else
+				{
+					FlxG.sound.play("assets/sounds/nightmareright.ogg");
+					nightmare.loadGraphic('assets/images/characters/nightmare/RDoor.png');
+				}
+			}
+		}
+
+		if(nightmare.visible)
+		{
+			nightmareKillTimer += elapsed;
+			if(nightmareDoor == 0)
+			{
+				if(ldoorClosed)
+				{
+					FlxG.sound.play("assets/sounds/bonk.ogg");
+					money += 1;
+					nightmareKillTimer = 0;
+					nightmare.visible = false;
+				}
+			}
+			else
+			{
+				if(rdoorClosed)
+				{
+					FlxG.sound.play("assets/sounds/bonk.ogg");
+					money += 1;
+					nightmareKillTimer = 0;
+					nightmare.visible = false;
+				}
+			}
+		}
+
+		if(nightmareKillTimer > 5) 
+		{
+			whoKilledU = 14;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function chicaStuff(elapsed:Float)
+	{
+		var chicaAppear = false;
+		if(chicaIntervalTimer > 21 || MenuState.rehabOn) chicaAppear = true;
+
+		chicaIntervalTimer += elapsed;
+		if(chicaAppear && !chica.visible)
+		{
+			chicaIntervalTimer = elapsed;
+			if(FlxG.random.int(1, 60) < InitialState.aiLevels[15]) 
+			{
+				chica.visible = true;
+				FlxG.sound.play("assets/sounds/chica.ogg");
+			}
+		}
+
+		if(chica.visible) chicaKillTimer += elapsed;
+
+		if(hasWeed)
+		{
+			chicaKillTimer = 0;
+			chica.visible = false;
+			FlxG.sound.play("assets/sounds/chicacleared.ogg");
+			hasWeed = false;
+		}
+
+		if(chicaKillTimer > 30)
+		{
+			whoKilledU = 15;
+			FlxG.switchState(LoseState.new);
+		}
 	}
 
 	function createMoney()
