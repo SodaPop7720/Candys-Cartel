@@ -19,7 +19,7 @@ class WarningState extends FlxState
 
 	override public function create()
 	{
-		warningText = new FlxText(0, 0, 800, "WARNING:\nThis game contains flashing lights, terrible optimization, drug and gambling references, and a few jumpscares.");
+		warningText = new FlxText(0, 0, 800, "WARNING:\nThis game contains flashing lights, terrible optimization, drug and gambling references, and zero jumpscares.");
 		warningText.setFormat("assets/fonts/OCRAEXT.TTF", 50, FlxColor.WHITE, "center");
 		warningText.screenCenter();
 		add(warningText);
