@@ -69,6 +69,11 @@ class PlayState extends FlxState
 	var gfreddy:FlxSprite;
 	var nightmare:FlxSprite;
 	var chica:FlxSprite;
+	var bones5:FlxSprite;
+    var bones5question:FlxText;
+    var bones5answer1:FlxText;
+    var bones5answer2:FlxText;
+    var bones5answer3:FlxText;
 
 	var camSystemButton:FlxSprite;
 	var ventSystemButton:FlxSprite;
@@ -226,6 +231,38 @@ class PlayState extends FlxState
 		ffoxy.borderSize = 3;
 		ffoxy.cameras = [camCamera];
 		add(ffoxy);
+
+		bones5 = new FlxSprite().loadGraphic('assets/images/characters/bones5/Yeah.png');
+		bones5.updateHitbox();
+		bones5.cameras = [camCamera];
+		if(InitialState.aiLevels[16] > 0) add(bones5);
+		
+		bones5question = new FlxText(100, 400, 1000, "");
+		bones5question.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		bones5question.borderSize = 2;
+		bones5question.cameras = [camCamera];
+		add(bones5question);
+		
+		bones5answer1 = new FlxText(100, 430, 1000, "");
+		bones5answer1.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		bones5answer1.borderSize = 2;
+		bones5answer1.cameras = [camCamera];
+		bones5answer1.ID = 0;
+		add(bones5answer1);
+		
+		bones5answer2 = new FlxText(100, 460, 1000, "");
+		bones5answer2.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		bones5answer2.borderSize = 2;
+		bones5answer2.cameras = [camCamera];
+		bones5answer2.ID = 1;
+		add(bones5answer2);
+		
+		bones5answer3 = new FlxText(100, 490, 1000, "");
+		bones5answer3.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		bones5answer3.borderSize = 2;
+		bones5answer3.cameras = [camCamera];
+		bones5answer3.ID = 2;
+		add(bones5answer3);
 
 		dollars = new FlxTypedGroup();
 		dollars.cameras = [camCamera];
@@ -429,7 +466,7 @@ class PlayState extends FlxState
 		"CHESTER'S ROOM",
 		"7/11",
 		"PUPPET BOX",
-		"BONES' DORM",
+		"BONES'S ROOM",
 		"FUNTIME COVE",
 		"WINDER",
 		"OTHER COVE",
@@ -543,6 +580,69 @@ class PlayState extends FlxState
 	
 	var chicaIntervalTimer = 0.0;
 	var chicaKillTimer = 0.0;
+	
+	var bones5IntervalTimer = 0.0;
+	var bones5KillTimer = 0.0;
+	var bones5questions = [
+		"What is Bones named after?",
+		"What max mode did Markiplier cheat?",
+		"What max mode in this game turns everything red?",
+		"What camera do you stay on in True Old Strat?",
+		"Who made the mimic?"
+	];
+	var bones5questionsrehab = [
+		"Who verified Oblivion?",
+		"When was FNAF 1 released?",
+		"What is Shadow Bonnie's legal name?",
+		"What is Bones's real life 1st name?",
+		"What is Soda's hardest max mode?"
+	];
+	var bones5answers1 = [
+		"His dog",
+		"50/20",
+		"Fent Fenatic",
+		"1A",
+		"Edwin"
+	];
+	var bones5answers1rehab = [
+		"serdnALof",
+		"August 8th, 2014",
+		"RWQSFAXFXC",
+		"Aiden",
+		"play the max mode"
+	];
+	var bones5answers2 = [
+		"His cat",
+		"4/20",
+		"Rehabilitation",
+		"1C",
+		"Ralph"
+	];
+	var bones5answers2rehab = [
+		"mirk8lik3",
+		"September 15th, 2014",
+		"RWQFSFASXC",
+		"Mason",
+		"Hopeless Pursuit"
+	];
+	var bones5answers3 = [
+		"sans",
+		"10/20",
+		"Cokeless Pursuit",
+		"4B",
+		"William"
+	];
+	var bones5answers3rehab = [
+		"TheBones5",
+		"June 7th, 2014",
+		"RWQFSFASCX",
+		"Athan",
+		"4/20"
+	];
+	var bones5correctanswers = [0, 2, 1, 1, 0];
+	var bones5correctanswersrehab = [1, 0, 1, 2, 0];
+	var bones5curquestion = 0;
+	var bones5curanswer = 0;
 
 	override public function update(elapsed:Float)
 	{
@@ -675,6 +775,7 @@ class PlayState extends FlxState
 		gfreddyStuff(elapsed);
 		nightmareStuff(elapsed);
 		chicaStuff(elapsed);
+		bones5Stuff(elapsed);
 
 		dollars.forEach(function(shit:FlxSprite) 
 		{
@@ -1711,6 +1812,128 @@ class PlayState extends FlxState
 		{
 			whoKilledU = 15;
 			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function bones5Stuff(elapsed:Float)
+	{
+		if(bones5question.text == "")
+		{
+			bones5IntervalTimer += elapsed;
+			if(bones5IntervalTimer > 26) 
+			{
+				bones5IntervalTimer = elapsed;
+				if(FlxG.random.int(1, 60) < InitialState.aiLevels[16])
+				{
+					FlxG.sound.play("assets/sounds/bones5.ogg");
+					bones5curquestion = FlxG.random.int(0, 4);
+
+					if(MenuState.rehabOn)
+					{
+						bones5question.text = bones5questionsrehab[bones5curquestion];
+						bones5answer1.text = bones5answers1rehab[bones5curquestion];
+						bones5answer2.text = bones5answers2rehab[bones5curquestion];
+						bones5answer3.text = bones5answers3rehab[bones5curquestion];
+						bones5curanswer = bones5correctanswersrehab[bones5curquestion];
+					}
+					else
+					{
+						bones5question.text = bones5questions[bones5curquestion];
+						bones5answer1.text = bones5answers1[bones5curquestion];
+						bones5answer2.text = bones5answers2[bones5curquestion];
+						bones5answer3.text = bones5answers3[bones5curquestion];
+						bones5curanswer = bones5correctanswers[bones5curquestion];
+					}
+				}
+			}
+		}
+		else
+		{
+			bones5KillTimer += elapsed;
+
+			if(FlxG.mouse.justPressed && canClick && curState == 'monitor' && FlxG.mouse.overlaps(bones5answer1) && bones5answer1.visible)
+			{
+				if(bones5answer1.ID == bones5curanswer)
+				{
+					bones5question.text = "";
+					bones5answer1.text = "";
+					bones5answer2.text = "";
+					bones5answer3.text = "";
+					
+					bones5KillTimer = 0;
+					money += 1;
+
+					FlxG.sound.play("assets/sounds/money.ogg", 0.7);
+				}
+				else
+				{
+					whoKilledU = 16;
+					FlxG.switchState(LoseState.new);
+				}
+			}
+			if(FlxG.mouse.justPressed && canClick && curState == 'monitor' && FlxG.mouse.overlaps(bones5answer2) && bones5answer2.visible)
+			{
+				if(bones5answer2.ID == bones5curanswer)
+				{
+					bones5question.text = "";
+					bones5answer1.text = "";
+					bones5answer2.text = "";
+					bones5answer3.text = "";
+					
+					bones5KillTimer = 0;
+					money += 1;
+
+					FlxG.sound.play("assets/sounds/money.ogg", 0.7);
+				}
+				else
+				{
+					whoKilledU = 16;
+					FlxG.switchState(LoseState.new);
+				}
+			}
+			if(FlxG.mouse.justPressed && canClick && curState == 'monitor' && FlxG.mouse.overlaps(bones5answer3) && bones5answer3.visible)
+			{
+				if(bones5answer3.ID == bones5curanswer)
+				{
+					bones5question.text = "";
+					bones5answer1.text = "";
+					bones5answer2.text = "";
+					bones5answer3.text = "";
+					
+					bones5KillTimer = 0;
+					money += 1;
+
+					FlxG.sound.play("assets/sounds/money.ogg", 0.7);
+				}
+				else
+				{
+					whoKilledU = 16;
+					FlxG.switchState(LoseState.new);
+				}
+			}
+
+			if(bones5KillTimer > 30) 
+			{
+				whoKilledU = 16;
+				FlxG.switchState(LoseState.new);
+			}
+		}
+		
+		if(curCam != 6 || viewingVents)
+		{
+			bones5.visible = false;
+			bones5question.visible = false;
+			bones5answer1.visible = false;
+			bones5answer2.visible = false;
+			bones5answer3.visible = false;
+		}
+		else
+		{
+			bones5.visible = true;
+			bones5question.visible = true;
+			bones5answer1.visible = true;
+			bones5answer2.visible = true;
+			bones5answer3.visible = true;
 		}
 	}
 

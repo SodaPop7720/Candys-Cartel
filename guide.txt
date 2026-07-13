@@ -85,6 +85,15 @@ Nightmare on Nicotine:
 * It will appear at either door
 * Close the door when it appears or you hear its sound cue
 
+Chica on Canada:
+* She will randomly appear and ask for weed
+* Buy weed from the 7/11 to make her go away
+
+TheBones5 on Fox4:
+* Bones will be in his room fucking Fox4
+* He will randomly ask a question during the night, giving a sound cue
+* Answering right will make him leave you alone
+
 -- REHAB CHARACTERS --
 
 
@@ -136,3 +145,9 @@ Golden Freddy on Gravity Coil:
 
 Nightmare on Nicotine:
 * It will be fully invisible, forcing you to rely on the sound cue
+
+Chica on Canada:
+* She will never leave and will constantly ask for weed
+
+TheBones5 on Fox4:
+* The questions will be a bit more difficult
