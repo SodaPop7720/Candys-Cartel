@@ -74,6 +74,8 @@ class PlayState extends FlxState
     var bones5answer1:FlxText;
     var bones5answer2:FlxText;
     var bones5answer3:FlxText;
+	var bear5:FlxSprite;
+	var bear5attack:FlxSprite;
 
 	var camSystemButton:FlxSprite;
 	var ventSystemButton:FlxSprite;
@@ -263,6 +265,12 @@ class PlayState extends FlxState
 		bones5answer3.cameras = [camCamera];
 		bones5answer3.ID = 2;
 		add(bones5answer3);
+		
+		bear5 = new FlxSprite().loadGraphic('assets/images/characters/bear5/Yeah.png');
+		bear5.updateHitbox();
+		bear5.cameras = [camCamera];
+		bear5.visible = false;
+		if(InitialState.aiLevels[17] > 0) add(bear5);
 
 		dollars = new FlxTypedGroup();
 		dollars.cameras = [camCamera];
@@ -359,6 +367,12 @@ class PlayState extends FlxState
 		rightSnare.alpha = 0.5;
 		rightSnare.cameras = [camCamera];
 		add(rightSnare);
+		
+		bear5attack = new FlxSprite().loadGraphic('assets/images/characters/bear5/CamsDead.png');
+		bear5attack.updateHitbox();
+		bear5attack.cameras = [camCamera];
+		bear5attack.visible = false;
+		if(InitialState.aiLevels[17] > 0) add(bear5attack);
 
 		ldoorHitbox = new FlxSprite(130, 330).makeGraphic(120, 250, FlxColor.RED);
 		ldoorHitbox.updateHitbox();
@@ -643,6 +657,18 @@ class PlayState extends FlxState
 	var bones5correctanswersrehab = [1, 0, 1, 2, 0];
 	var bones5curquestion = 0;
 	var bones5curanswer = 0;
+	
+	var bear5camera = 0;
+	var bear5IntervalTimer = 0.0;
+	var bear5KillTimer = 0.0;
+	var bear5InCams = false;
+	var bear5DeadTimer = 0.0;
+
+	var scraptrapIntervalTimer = 0.0;
+	var scraptrapKillTimer = 0.0;
+	var scraptrapDoor = 0;
+	var scraptrapSpongebob = 0;
+	var scraptrapAtDoor = false;
 
 	override public function update(elapsed:Float)
 	{
@@ -776,6 +802,8 @@ class PlayState extends FlxState
 		nightmareStuff(elapsed);
 		chicaStuff(elapsed);
 		bones5Stuff(elapsed);
+		bear5Stuff(elapsed);
+		scraptrapStuff(elapsed);
 
 		dollars.forEach(function(shit:FlxSprite) 
 		{
@@ -1709,7 +1737,7 @@ class PlayState extends FlxState
 
 		if(gfreddyInOffice && curState == 'office')
 		{
-			gfreddyKillTimer = elapsed;
+			gfreddyKillTimer += elapsed;
 		}
 		if(curState == 'monitor' && gfreddyInOffice)
 		{
@@ -1934,6 +1962,165 @@ class PlayState extends FlxState
 			bones5answer1.visible = true;
 			bones5answer2.visible = true;
 			bones5answer3.visible = true;
+		}
+	}
+
+	function bear5Stuff(elapsed:Float)
+	{
+		if(curState == 'office')
+		{
+			if(!bear5InCams)
+			{
+				bear5IntervalTimer += elapsed;
+				if(bear5IntervalTimer > 2)
+				{
+					bear5IntervalTimer = elapsed;
+					if(FlxG.random.int(1, 100) < InitialState.aiLevels[17] && !viewingVents && !bear5attack.visible)
+					{
+						bear5.visible = true;
+						bear5camera = curCam;
+					}
+				}
+			}
+		}
+		else
+		{
+			if(bear5.visible)
+			{
+				bear5InCams = true;
+			}
+		}
+
+		if(bear5InCams && curState == 'monitor')
+		{
+			bear5KillTimer += elapsed;
+		}
+		if(curState == 'office' && bear5InCams)
+		{
+			bear5KillTimer = 0;
+			bear5InCams = false;
+			bear5.visible = false;
+		}
+		if(curCam != bear5camera && bear5InCams)
+		{
+			bear5KillTimer = 0;
+			bear5InCams = false;
+			bear5.visible = false;
+		}
+
+		if(bear5KillTimer > 1)
+		{
+			bear5attack.visible = true;
+			FlxG.sound.play("assets/sounds/bear5.ogg");
+
+			bear5KillTimer = 0;
+			bear5InCams = false;
+			bear5.visible = false;
+		}
+
+		if(bear5attack.visible)
+		{
+			bear5DeadTimer += elapsed;
+			if(bear5DeadTimer > 10)
+			{
+				bear5DeadTimer = 0;
+				if(!MenuState.rehabOn) bear5attack.visible = false;
+			}
+		}
+	}
+
+	function scraptrapStuff(elapsed:Float)
+	{
+		scraptrapIntervalTimer += elapsed;
+		if(scraptrapIntervalTimer > 5) 
+		{
+			scraptrapIntervalTimer = elapsed;
+			if(FlxG.random.int(1, 60) < InitialState.aiLevels[18])
+			{
+				scraptrapDoor = FlxG.random.int(0, 1);
+				scraptrapSpongebob = FlxG.random.int(0, 1);
+				scraptrapAtDoor = true;
+				if(scraptrapDoor == 0) 
+				{
+					if(scraptrapSpongebob == 0) 
+					{
+						FlxG.sound.play("assets/sounds/scraptrapleft.ogg");
+					}
+					else
+					{
+						FlxG.sound.play("assets/sounds/spongebobleft.ogg");
+					}
+				}
+				else
+				{
+					if(scraptrapSpongebob == 0) 
+					{
+						FlxG.sound.play("assets/sounds/scraptrapright.ogg");
+					}
+					else
+					{
+						FlxG.sound.play("assets/sounds/spongebobright.ogg");
+					}
+				}
+			}
+		}
+
+		if(scraptrapAtDoor)
+		{
+			scraptrapKillTimer += elapsed;
+			if(scraptrapDoor == 0)
+			{
+				if(scraptrapSpongebob == 0) 
+				{
+					if(ldoorClosed)
+					{
+						FlxG.sound.play("assets/sounds/bonk.ogg");
+						money += 1;
+						scraptrapKillTimer = 0;
+						scraptrapAtDoor = false;
+					}
+				}
+				else
+				{
+					if(rdoorClosed)
+					{
+						FlxG.sound.play("assets/sounds/bonk.ogg");
+						money += 1;
+						scraptrapKillTimer = 0;
+						scraptrapAtDoor = false;
+					}
+				}
+			}
+			else
+			{
+				if(scraptrapSpongebob == 0) 
+				{
+					if(rdoorClosed)
+					{
+						FlxG.sound.play("assets/sounds/bonk.ogg");
+						money += 1;
+						scraptrapKillTimer = 0;
+						scraptrapAtDoor = false;
+					}
+				}
+				else
+				{
+					if(ldoorClosed)
+					{
+						FlxG.sound.play("assets/sounds/bonk.ogg");
+						money += 1;
+						scraptrapKillTimer = 0;
+						scraptrapAtDoor = false;
+					}
+				}
+			}
+		}
+
+		var scraptrapTime2Kill = MenuState.rehabOn ? 2 : 5;
+		if(scraptrapKillTimer > scraptrapTime2Kill) 
+		{
+			whoKilledU = 18;
+			FlxG.switchState(LoseState.new);
 		}
 	}
 

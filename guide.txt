@@ -94,6 +94,16 @@ TheBones5 on Fox4:
 * He will randomly ask a question during the night, giving a sound cue
 * Answering right will make him leave you alone
 
+Bear5:
+* He will randomly appear when flipping up cams
+* Quickly change the camera or flip the cameras down to get rid of him
+* Failing to do so will temporarily make you unable to see on the cameras
+
+Scraptrap on Spongebob:
+* Either one of them will laugh during the night
+* If it's Scraptrap, close the door the laugh panned to
+* If it's Spongebob, close the opposite door
+
 -- REHAB CHARACTERS --
 
 
@@ -151,3 +161,9 @@ Chica on Canada:
 
 TheBones5 on Fox4:
 * The questions will be a bit more difficult
+
+Bear5:
+* He will permanently make you unable to see on the cameras if you dont get rid of him
+
+Scraptrap on Spongebob:
+* Their kill timer is much tighter
