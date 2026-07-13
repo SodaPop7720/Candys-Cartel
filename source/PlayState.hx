@@ -76,6 +76,10 @@ class PlayState extends FlxState
     var bones5answer3:FlxText;
 	var bear5:FlxSprite;
 	var bear5attack:FlxSprite;
+	var phoneguy:FlxSprite;
+	var phoneguyMusic:FlxSound;
+	var sfreddyl:FlxSprite;
+	var sfreddyr:FlxSprite;
 
 	var camSystemButton:FlxSprite;
 	var ventSystemButton:FlxSprite;
@@ -222,6 +226,18 @@ class PlayState extends FlxState
 		chester.updateHitbox();
 		chester.cameras = [camCamera];
 		if(InitialState.aiLevels[2] > 0) add(chester);
+		
+		sfreddyl = new FlxSprite().loadGraphic('assets/images/characters/sfreddy/LeftHall.png');
+		sfreddyl.updateHitbox();
+		sfreddyl.cameras = [camCamera];
+		sfreddyl.alpha = 0;
+		if(InitialState.aiLevels[20] > 0) add(sfreddyl);
+		
+		sfreddyr = new FlxSprite().loadGraphic('assets/images/characters/sfreddy/RightHall.png');
+		sfreddyr.updateHitbox();
+		sfreddyr.cameras = [camCamera];
+		sfreddyr.alpha = 0;
+		if(InitialState.aiLevels[20] > 0) add(sfreddyr);
 
 		candy = new FlxSprite().loadGraphic('assets/images/characters/candy/Stage.png');
 		candy.updateHitbox();
@@ -413,6 +429,14 @@ class PlayState extends FlxState
 		panel.updateHitbox();
 		panel.cameras = [camUI];
 		add(panel);
+		
+		phoneguy = new FlxSprite().loadGraphic('assets/images/characters/phoneguy/Yeah.png');
+		phoneguy.updateHitbox();
+		phoneguy.visible = false;
+		phoneguy.cameras = [camUI];
+		add(phoneguy);
+
+		phoneguyMusic = FlxG.sound.load('assets/sounds/phoneguy.ogg', 1, true);
 		
 		lolbit = new FlxSprite().loadGraphic('assets/images/characters/lolbit/BetterThanFrickbearsLolbit.png');
 		lolbit.scale.set(0.5, 0.5);
@@ -669,6 +693,10 @@ class PlayState extends FlxState
 	var scraptrapDoor = 0;
 	var scraptrapSpongebob = 0;
 	var scraptrapAtDoor = false;
+	
+	var phoneguyIntervalTimer = 0.0;
+	var phoneguyspeedX = 300;
+	var phoneguyspeedY = 300;
 
 	override public function update(elapsed:Float)
 	{
@@ -804,6 +832,8 @@ class PlayState extends FlxState
 		bones5Stuff(elapsed);
 		bear5Stuff(elapsed);
 		scraptrapStuff(elapsed);
+		phoneguyStuff(elapsed);
+		sfreddyStuff(elapsed);
 
 		dollars.forEach(function(shit:FlxSprite) 
 		{
@@ -2120,6 +2150,97 @@ class PlayState extends FlxState
 		if(scraptrapKillTimer > scraptrapTime2Kill) 
 		{
 			whoKilledU = 18;
+			FlxG.switchState(LoseState.new);
+		}
+	}
+	
+	function phoneguyStuff(elapsed:Float)
+	{
+		phoneguyIntervalTimer += elapsed;
+		if(phoneguyIntervalTimer > 9)
+		{
+			phoneguyIntervalTimer = elapsed;
+			if(FlxG.random.int(1, 80) < InitialState.aiLevels[19] && !phoneguy.visible)
+			{
+				phoneguy.x = FlxG.random.int(100, 1000);
+				phoneguy.y = FlxG.random.int(50, 650);
+				phoneguyMusic.play(true);
+				phoneguy.visible = true;
+			}
+		}
+
+		if(FlxG.mouse.justPressed && canClick && FlxG.mouse.overlaps(phoneguy) && phoneguy.visible)
+		{
+			phoneguyMusic.stop();
+			phoneguy.visible = false;
+			money += 1;
+		}
+
+		if(phoneguy.visible && MenuState.rehabOn)
+		{
+			phoneguy.x += phoneguyspeedX * elapsed;
+			phoneguy.y += phoneguyspeedY * elapsed;
+
+			if (phoneguy.x <= 0)
+			{
+				phoneguy.x = 0;
+				phoneguyspeedX = -phoneguyspeedX;
+			}
+			else if (phoneguy.x >= FlxG.width - phoneguy.width)
+			{
+				phoneguy.x = FlxG.width - phoneguy.width;
+				phoneguyspeedX = -phoneguyspeedX;
+			}
+
+			if (phoneguy.y <= 0)
+			{
+				phoneguy.y = 0;
+				phoneguyspeedY = -phoneguyspeedY;
+			}
+			else if (phoneguy.y >= FlxG.height - phoneguy.height)
+			{
+				phoneguy.y = FlxG.height - phoneguy.height;
+				phoneguyspeedY = -phoneguyspeedY;
+			}
+		}
+	}
+	
+	function sfreddyStuff(elapsed:Float)
+	{
+		if(temp < 70)
+		{
+			sfreddyl.alpha += elapsed / 100;
+			sfreddyr.alpha += elapsed / 100;
+		}
+		else
+		{
+			if(!MenuState.rehabOn)
+			{
+				sfreddyl.alpha -= (elapsed * ((temp - 70) / 10)) / 100;
+				sfreddyr.alpha -= (elapsed * ((temp - 70) / 10)) / 100;
+			}
+		}
+
+		if(curCam != 11 || viewingVents)
+		{
+			sfreddyl.visible = false;
+		}
+		else
+		{
+			sfreddyl.visible = true;
+		}
+		if(curCam != 12 || viewingVents)
+		{
+			sfreddyr.visible = false;
+		}
+		else
+		{
+			sfreddyr.visible = true;
+		}
+
+		if(sfreddyl.alpha >= 1)
+		{
+			whoKilledU = 20;
 			FlxG.switchState(LoseState.new);
 		}
 	}

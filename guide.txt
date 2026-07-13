@@ -104,6 +104,14 @@ Scraptrap on Spongebob:
 * If it's Scraptrap, close the door the laugh panned to
 * If it's Spongebob, close the opposite door
 
+Phone Guy on Protons:
+* He will randomly appear, making a bunch of noise
+* Click the mute call button to make him shut up
+
+Shadow Freddy On Sodium Fluoride:
+* He will slowly appear in both halls at once
+* Keep the office above 70 degrees to make him go away
+
 -- REHAB CHARACTERS --
 
 
@@ -167,3 +175,9 @@ Bear5:
 
 Scraptrap on Spongebob:
 * Their kill timer is much tighter
+
+Phone Guy on Protons:
+* The mute call button will move around like a DVD logo
+
+Shadow Freddy On Sodium Fluoride:
+* Instead of going away, his progress is only paused
