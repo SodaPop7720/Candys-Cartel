@@ -7,6 +7,7 @@
 
 -- OFFICE CONTROLS --
 
+* F2 on your keyboard resets the play state
 * 1, 2, and 3 on your keyboard switch between the AC, Heater, and Power Generator respectively
 * AC cools the office down, Heater heats up the office, and Power Generator generates power
 * Click and hold on a door to close it
@@ -112,6 +113,19 @@ Shadow Freddy On Sodium Fluoride:
 * He will slowly appear in both halls at once
 * Keep the office above 70 degrees to make him go away
 
+Helpy on Heroine:
+* He will appear once per night between 12 and 5am
+* When he appears, click on him to snap his neck
+* Failing to kill him will make him permanently blast loud music
+
+Afton on Alcohal:
+* He starts in the office
+* Buy him a beer before 6am
+
+Cindy on Cyanide:
+* She will appear on a random camera, meowing when she does so
+* Find her camera and she will meow again, going away
+
 -- REHAB CHARACTERS --
 
 
@@ -181,3 +195,12 @@ Phone Guy on Protons:
 
 Shadow Freddy On Sodium Fluoride:
 * Instead of going away, his progress is only paused
+
+Helpy on Heroine:
+* He will appear multiple times in a night
+
+Afton on Alcohal:
+* Nothing changes about him, $60 is hard enough to get
+
+Cindy on Cyanide:
+* Her kill timer is halved

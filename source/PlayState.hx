@@ -47,6 +47,8 @@ class PlayState extends FlxState
     var shopburgerprice:FlxText;
 	var shopweed:FlxSprite;
     var shopweedprice:FlxText;
+	var shopbeer:FlxSprite;
+    var shopbeerprice:FlxText;
 	
 	var candy:FlxSprite;
 	var chester:FlxSprite;
@@ -80,6 +82,10 @@ class PlayState extends FlxState
 	var phoneguyMusic:FlxSound;
 	var sfreddyl:FlxSprite;
 	var sfreddyr:FlxSprite;
+	var helpy:FlxSprite;
+	var helpyMusic:FlxSound;
+	var afton:FlxSprite;
+	var cindy:FlxSprite;
 
 	var camSystemButton:FlxSprite;
 	var ventSystemButton:FlxSprite;
@@ -115,6 +121,14 @@ class PlayState extends FlxState
 		office = new FlxSprite(-120, -2160).loadGraphic('assets/images/Office.png');
 		office.updateHitbox();
 		add(office);
+
+		helpy = new FlxSprite(600, 335).loadGraphic('assets/images/characters/helpy/Idle.png');
+		helpy.scale.set(0.3, 0.3);
+		helpy.updateHitbox();
+		helpy.visible = false;
+		add(helpy);
+
+		helpyMusic = FlxG.sound.load('assets/sounds/helpy.ogg', 1, true);
 
 		nightmare = new FlxSprite(-120, 0).loadGraphic('assets/images/characters/nightmare/LDoor.png');
 		nightmare.updateHitbox();
@@ -163,6 +177,10 @@ class PlayState extends FlxState
 		chica.visible = false;
 		if(InitialState.aiLevels[15] > 0) add(chica);
 		
+		afton = new FlxSprite(0, 100).loadGraphic('assets/images/characters/afton/Normal.png');
+		afton.updateHitbox();
+		if(InitialState.aiLevels[22] > 0) add(afton);
+		
 		gfreddy = new FlxSprite().loadGraphic('assets/images/characters/gfreddy/Yeah.png');
 		gfreddy.updateHitbox();
 		gfreddy.visible = false;
@@ -204,7 +222,7 @@ class PlayState extends FlxState
 		shopburger.cameras = [camCamera];
 		add(shopburger);
 		
-		shopburgerprice = new FlxText(100, 70, 200, "$15");
+		shopburgerprice = new FlxText(100, 70, 200, "$10");
 		shopburgerprice.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		shopburgerprice.borderSize = 2;
 		shopburgerprice.cameras = [camCamera];
@@ -216,11 +234,22 @@ class PlayState extends FlxState
 		shopweed.cameras = [camCamera];
 		add(shopweed);
 		
-		shopweedprice = new FlxText(100, 230, 200, "$15");
+		shopweedprice = new FlxText(100, 230, 200, "$10");
 		shopweedprice.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		shopweedprice.borderSize = 2;
 		shopweedprice.cameras = [camCamera];
 		add(shopweedprice);
+		
+		shopbeer = new FlxSprite(100, 420).loadGraphic('assets/images/beer.png');
+		shopbeer.updateHitbox();
+		shopbeer.cameras = [camCamera];
+		add(shopbeer);
+		
+		shopbeerprice = new FlxText(100, 390, 200, "$0");
+		shopbeerprice.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		shopbeerprice.borderSize = 2;
+		shopbeerprice.cameras = [camCamera];
+		add(shopbeerprice);
 
 		chester = new FlxSprite().loadGraphic('assets/images/characters/chester/Phase1.png');
 		chester.updateHitbox();
@@ -287,6 +316,12 @@ class PlayState extends FlxState
 		bear5.cameras = [camCamera];
 		bear5.visible = false;
 		if(InitialState.aiLevels[17] > 0) add(bear5);
+		
+		cindy = new FlxSprite().loadGraphic('assets/images/characters/cindy/Yeah.png');
+		cindy.updateHitbox();
+		cindy.cameras = [camCamera];
+		cindy.visible = false;
+		if(InitialState.aiLevels[23] > 0) add(cindy);
 
 		dollars = new FlxTypedGroup();
 		dollars.cameras = [camCamera];
@@ -697,6 +732,17 @@ class PlayState extends FlxState
 	var phoneguyIntervalTimer = 0.0;
 	var phoneguyspeedX = 300;
 	var phoneguyspeedY = 300;
+	
+	var helpyShowUp = FlxG.random.int(1, 300);
+	var helpyIntervalTimer = 0.0;
+	var helpyChudTimer = 0.0;
+	var helpyDead = false;
+
+	var aftonClear = false;
+	
+	var cindycamera = -1;
+	var cindyIntervalTimer = 0.0;
+	var cindyKillTimer = 0.0;
 
 	override public function update(elapsed:Float)
 	{
@@ -834,6 +880,9 @@ class PlayState extends FlxState
 		scraptrapStuff(elapsed);
 		phoneguyStuff(elapsed);
 		sfreddyStuff(elapsed);
+		helpyStuff(elapsed);
+		aftonStuff(elapsed);
+		cindyStuff(elapsed);
 
 		dollars.forEach(function(shit:FlxSprite) 
 		{
@@ -857,7 +906,7 @@ class PlayState extends FlxState
 
 		if(curState == 'monitor' && FlxG.mouse.overlaps(shopburger) && FlxG.mouse.justPressed && canClick && shopburger.visible)
 		{
-			if(money < 15)
+			if(money < 10)
 			{
 				FlxG.sound.play("assets/sounds/notEnough.ogg");
 			}
@@ -865,14 +914,14 @@ class PlayState extends FlxState
 			{
 				FlxG.sound.play("assets/sounds/buy.ogg");
 				FlxG.sound.play("assets/sounds/buy.ogg");
-				money -= 15;
+				money -= 10;
 				hasBurger = true;
 			}
 		}
 
 		if(curState == 'monitor' && FlxG.mouse.overlaps(shopweed) && FlxG.mouse.justPressed && canClick && shopweed.visible)
 		{
-			if(money < 15)
+			if(money < 10)
 			{
 				FlxG.sound.play("assets/sounds/notEnough.ogg");
 			}
@@ -880,7 +929,7 @@ class PlayState extends FlxState
 			{
 				FlxG.sound.play("assets/sounds/buy.ogg");
 				FlxG.sound.play("assets/sounds/buy.ogg");
-				money -= 15;
+				money -= 10;
 				hasWeed = true;
 			}
 		}
@@ -901,8 +950,7 @@ class PlayState extends FlxState
 		{
 			FlxG.sound.play("assets/sounds/cam.ogg");
 			curVent += 1;
-			if(curVent > 1)
-				curVent = 0;
+			if(curVent > 1) curVent = 0;
 		}
 
 		if(curVent == 0)
@@ -931,6 +979,8 @@ class PlayState extends FlxState
     		shopburgerprice.visible = false;
 			shopweed.visible = false;
     		shopweedprice.visible = false;
+			shopbeer.visible = false;
+    		shopbeerprice.visible = false;
 
 			lureButton.visible = false;
 			musicButton.visible = false;
@@ -955,6 +1005,8 @@ class PlayState extends FlxState
     		if(curCam == 4) shopburgerprice.visible = true; else shopburgerprice.visible = false;
 			if(curCam == 4) shopweed.visible = true; else shopweed.visible = false;
     		if(curCam == 4) shopweedprice.visible = true; else shopweedprice.visible = false;
+			if(curCam == 4) shopbeer.visible = true; else shopbeer.visible = false;
+    		if(curCam == 4) shopbeerprice.visible = true; else shopbeerprice.visible = false;
 			
 			if(lureTimer > 0) lureButton.visible = false; else lureButton.visible = true;
 			if(curCam == 5) musicButton.visible = true; else musicButton.visible = false;
@@ -965,12 +1017,9 @@ class PlayState extends FlxState
 			rightSnare.visible = false;
 		}
 
-		if(FlxG.keys.justPressed.ONE)
-			sysActive = 1;
-		if(FlxG.keys.justPressed.TWO)
-			sysActive = 2;
-		if(FlxG.keys.justPressed.THREE)
-			sysActive = 3;
+		if(FlxG.keys.justPressed.ONE) sysActive = 1;
+		if(FlxG.keys.justPressed.TWO) sysActive = 2;
+		if(FlxG.keys.justPressed.THREE) sysActive = 3;
 		
 		sysNameTxt.text = sysNames[sysActive - 1];
 		
@@ -1000,14 +1049,12 @@ class PlayState extends FlxState
 		}
 		powerTxt.text = "Power Left: " + Math.round(power) + "%";
 		
-		if(FlxG.keys.justPressed.F2)
-			FlxG.switchState(PlayState.new);
+		if(FlxG.keys.justPressed.F2) FlxG.switchState(PlayState.new);
 
 		super.update(elapsed);
 		camShader.update(elapsed);
 
-		if(curTime > 360)
-			FlxG.switchState(WinState.new);
+		if(curTime > 360) FlxG.switchState(WinState.new);
 	}
 
 	function showCamShit()
@@ -2207,40 +2254,164 @@ class PlayState extends FlxState
 	
 	function sfreddyStuff(elapsed:Float)
 	{
-		if(temp < 70)
+		if(InitialState.aiLevels[20] > 0)
 		{
-			sfreddyl.alpha += elapsed / 100;
-			sfreddyr.alpha += elapsed / 100;
-		}
-		else
-		{
-			if(!MenuState.rehabOn)
+			if(temp < 70)
 			{
-				sfreddyl.alpha -= (elapsed * ((temp - 70) / 10)) / 100;
-				sfreddyr.alpha -= (elapsed * ((temp - 70) / 10)) / 100;
+				sfreddyl.alpha += elapsed / 100;
+				sfreddyr.alpha += elapsed / 100;
+			}
+			else
+			{
+				if(!MenuState.rehabOn)
+				{
+					sfreddyl.alpha -= (elapsed * ((temp - 70) / 10)) / 100;
+					sfreddyr.alpha -= (elapsed * ((temp - 70) / 10)) / 100;
+				}
+			}
+
+			if(curCam != 11 || viewingVents)
+			{
+				sfreddyl.visible = false;
+			}
+			else
+			{
+				sfreddyl.visible = true;
+			}
+			if(curCam != 12 || viewingVents)
+			{
+				sfreddyr.visible = false;
+			}
+			else
+			{
+				sfreddyr.visible = true;
+			}
+
+			if(sfreddyl.alpha >= 1)
+			{
+				whoKilledU = 20;
+				FlxG.switchState(LoseState.new);
+			}
+		}
+	}
+
+	function helpyStuff(elapsed:Float)
+	{
+		if(InitialState.aiLevels[21] > 0)
+		{
+			if(!helpy.visible)
+			{
+				if(MenuState.rehabOn)
+				{
+					helpyIntervalTimer += elapsed;
+					if(helpyIntervalTimer > 29 && helpyChudTimer < 4)
+					{
+						helpyDead = false;
+						helpy.loadGraphic('assets/images/characters/helpy/Idle.png');
+						FlxG.sound.play("assets/sounds/pop.ogg");
+						helpy.visible = true;
+					}
+				}
+				else
+				{
+					if(helpyShowUp < curTime && helpyChudTimer < 4)
+					{
+						FlxG.sound.play("assets/sounds/pop.ogg");
+						helpy.visible = true;
+					}
+				}
+			}
+			else
+			{
+				helpyChudTimer += elapsed;
+				if(helpyChudTimer > 4 && !helpyDead)
+				{
+					helpyMusic.play(true);
+					helpyDead = true;
+				}
+
+				if(FlxG.mouse.justPressed && canClick && curState == 'office' && FlxG.mouse.overlaps(helpy) && helpy.visible && !helpyDead)
+				{
+					helpy.loadGraphic('assets/images/characters/helpy/Dead.png');
+					FlxG.sound.play("assets/sounds/crack.ogg");
+					helpyDead = true;
+				}
+
+				if(helpyDead) helpyChudTimer = 0;
+			}
+		}
+	}
+
+	function aftonStuff(elapsed:Float)
+	{
+		if(curState == 'monitor' && FlxG.mouse.overlaps(shopbeer) && FlxG.mouse.justPressed && canClick && shopbeer.visible)
+		{
+			if(money < InitialState.aiLevels[22])
+			{
+				FlxG.sound.play("assets/sounds/notEnough.ogg");
+			}
+			else
+			{
+				FlxG.sound.play("assets/sounds/buy.ogg");
+				FlxG.sound.play("assets/sounds/buy.ogg");
+				money -= InitialState.aiLevels[22];
+				aftonClear = true;
+				afton.loadGraphic('assets/images/characters/afton/Beer.png');
 			}
 		}
 
-		if(curCam != 11 || viewingVents)
+		if(curTime > 360 && !aftonClear)
 		{
-			sfreddyl.visible = false;
+			whoKilledU = 22;
+			FlxG.switchState(LoseState.new);
 		}
-		else
+	}
+
+	function cindyStuff(elapsed:Float)
+	{
+		cindy.alpha = 0;
+
+		if(curState == 'office')
 		{
-			sfreddyl.visible = true;
-		}
-		if(curCam != 12 || viewingVents)
-		{
-			sfreddyr.visible = false;
-		}
-		else
-		{
-			sfreddyr.visible = true;
+			cindyIntervalTimer += elapsed;
+			if(cindyIntervalTimer > 25)
+			{
+				cindyIntervalTimer = elapsed;
+				if(FlxG.random.int(1, 60) < InitialState.aiLevels[23] && !viewingVents)
+				{
+					cindycamera = FlxG.random.int(0, 12);
+					FlxG.sound.play("assets/sounds/cindy.ogg");
+				}
+			}
 		}
 
-		if(sfreddyl.alpha >= 1)
+		if(cindycamera == curCam && !viewingVents)
 		{
-			whoKilledU = 20;
+			cindy.visible = true;
+		}
+		else
+		{
+			cindy.visible = false;
+		}
+
+		if(cindycamera > -1)
+		{
+			cindyKillTimer += elapsed;
+		}
+
+		if(curState == 'monitor' && FlxG.mouse.overlaps(cindy) && FlxG.mouse.justPressed && canClick && cindy.visible)
+		{
+			cindy.visible = false;
+			cindycamera = -1;
+			money += 1;
+			FlxG.sound.play("assets/sounds/cindy.ogg");
+		}
+
+		var cindyMaxTimeLooking = MenuState.rehabOn ? 4 : 8;
+
+		if(cindyKillTimer > cindyMaxTimeLooking)
+		{
+			whoKilledU = 23;
 			FlxG.switchState(LoseState.new);
 		}
 	}

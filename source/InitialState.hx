@@ -40,13 +40,14 @@ class InitialState extends FlxState
     override public function create()
     {
         FlxG.mouse.useSystemCursor = true;
-		FlxG.sound.cacheAll();
         
         #if windows
 		WindowsUtils.setDarkMode(Application.current.window.title, true);
 		FlxG.stage.window.borderless = true;
 		FlxG.stage.window.borderless = false;
 		#end
+        
+		FlxG.sound.cacheAll();
 
         super.create();
 
