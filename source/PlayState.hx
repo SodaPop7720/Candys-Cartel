@@ -86,6 +86,8 @@ class PlayState extends FlxState
 	var helpyMusic:FlxSound;
 	var afton:FlxSprite;
 	var cindy:FlxSprite;
+	var gregory:FlxSprite;
+	var gregorySummon:FlxSprite;
 
 	var camSystemButton:FlxSprite;
 	var ventSystemButton:FlxSprite;
@@ -440,6 +442,18 @@ class PlayState extends FlxState
 		windowHitbox.alpha = 0;
 		add(windowHitbox);
 
+		gregory = new FlxSprite().loadGraphic('assets/images/characters/gregory/Yeah.png');
+		if(MenuState.rehabOn) gregory.loadGraphic('assets/images/characters/gregory/Rehab.png');
+		gregory.updateHitbox();
+		gregory.screenCenter();
+		gregory.cameras = [camUI];
+		add(gregory);
+
+		gregorySummon = new FlxSprite(400, 400).loadGraphic('assets/images/icons/' + (gregoryChoice + 25) + '.png');
+		gregorySummon.updateHitbox();
+		gregorySummon.cameras = [camUI];
+		if(!MenuState.rehabOn) add(gregorySummon);
+
 		moneyTxt = new FlxText(20, 20, 1280, "$0");
 		moneyTxt.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left");
 		moneyTxt.cameras = [camUI];
@@ -744,6 +758,19 @@ class PlayState extends FlxState
 	var cindyIntervalTimer = 0.0;
 	var cindyKillTimer = 0.0;
 
+	var gregoryTimer = 0.0;
+	var gregoryChoice = FlxG.random.int(0, 4);
+
+	var flumptyAI = 0;
+
+	var mortamerAI = 0;
+
+	var omcAI = 0;
+
+	var sansAI = 0;
+
+	var violetAI = 0;
+
 	override public function update(elapsed:Float)
 	{
 		curTime += elapsed;
@@ -883,6 +910,7 @@ class PlayState extends FlxState
 		helpyStuff(elapsed);
 		aftonStuff(elapsed);
 		cindyStuff(elapsed);
+		gregoryStuff(elapsed);
 
 		dollars.forEach(function(shit:FlxSprite) 
 		{
@@ -2417,6 +2445,44 @@ class PlayState extends FlxState
 		{
 			whoKilledU = 23;
 			FlxG.switchState(LoseState.new);
+		}
+	}
+
+	function gregoryStuff(elapsed:Float)
+	{
+		if(InitialState.aiLevels[24] > 0)
+		{
+			gregoryTimer += elapsed;
+			if(gregoryTimer > 5)
+			{
+				gregory.alpha -= 0.01;
+				gregorySummon.alpha -= 0.01;
+			}
+
+			if(MenuState.rehabOn)
+			{
+				flumptyAI = 1;
+				mortamerAI = 1;
+				omcAI = 1;
+				sansAI = 1;
+				violetAI = 1;
+			}
+			else
+			{
+				switch(gregoryChoice)
+				{
+					case 0: flumptyAI = 1;
+					case 1: mortamerAI = 1;
+					case 2: omcAI = 1;
+					case 3: sansAI = 1;
+					case 4: violetAI = 1;
+				}
+			}
+		}
+		else
+		{
+			gregory.alpha = 0;
+			gregorySummon.alpha = 0;
 		}
 	}
 

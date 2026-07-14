@@ -127,7 +127,10 @@ Cindy on Cyanide:
 * She will appear on a random camera, meowing when she does so
 * Find her camera and she will meow again, going away
 
--- REHAB CHARACTERS --
+Gregory on Gambling:
+* He will summon a random character from his roster of characters, see below
+
+-- GREGORY CHARACTERS --
 
 
 
@@ -205,3 +208,6 @@ Afton on Alcohal:
 
 Cindy on Cyanide:
 * Her kill timer is halved
+
+Gregory on Gambling:
+* He will summon everyone
