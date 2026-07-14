@@ -29,6 +29,8 @@ class LoseState extends FlxState
 		character.y += 120;
 		add(character);
 
+		if(PlayState.whoKilledU < 0) character.visible = false;
+
 		udie = new FlxText(0, 0, 800, "You Died");
 		udie.setFormat("assets/fonts/OCRAEXT.TTF", 100, FlxColor.WHITE, "center");
 		udie.screenCenter();

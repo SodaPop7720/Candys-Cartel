@@ -1038,8 +1038,6 @@ class PlayState extends FlxState
 
 				temp += elapsed * .5;
 		}
-		if(temp > 120.0)
-			temp = 120.0;
 
 		temperatureTxt.text = Math.round(temp) + "°F";
 
@@ -1048,6 +1046,12 @@ class PlayState extends FlxState
 			power -= elapsed * .5;
 		}
 		powerTxt.text = "Power Left: " + Math.round(power) + "%";
+
+		if(temp > 120 || power < 0)
+		{
+			whoKilledU = -1;
+			FlxG.switchState(LoseState.new);
+		}
 		
 		if(FlxG.keys.justPressed.F2) FlxG.switchState(PlayState.new);
 
