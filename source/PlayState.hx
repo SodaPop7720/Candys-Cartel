@@ -1576,7 +1576,7 @@ class PlayState extends FlxState
 		{
 			toyfreddyKillTimer = 0;
 			toyfreddy.visible = false;
-			FlxG.sound.play("assets/sounds/toyfreddycleared.ogg");
+			if(toyfreddy.visible) FlxG.sound.play("assets/sounds/toyfreddycleared.ogg");
 			hasBurger = false;
 		}
 
@@ -1759,9 +1759,12 @@ class PlayState extends FlxState
 
 		if(FlxG.keys.justPressed.ENTER || FlxG.keys.justPressed.SPACE)
 		{
-			elchipMusic.stop();
-			elchip.visible = false;
-			money += 1;
+			if(elchip.visible)
+			{
+				elchipMusic.stop();
+				elchip.visible = false;
+				money += 1;
+			}
 		}
 
 		if(elchip.visible && MenuState.rehabOn)
@@ -1792,7 +1795,7 @@ class PlayState extends FlxState
 	{
 		if(InitialState.aiLevels[10] > 0)
 		{
-			if(ffoxyTime < 6) ffoxy.text = "Come see me at " + ffoxyTime + "am ;3"; else ffoxy.text = "";
+			if(ffoxyTime <= 6) ffoxy.text = "Come see me at " + ffoxyTime + "am ;3"; else ffoxy.text = "";
 
 			if(curTime > (ffoxyTime * 60))
 			{
@@ -2027,7 +2030,7 @@ class PlayState extends FlxState
 		{
 			chicaKillTimer = 0;
 			chica.visible = false;
-			FlxG.sound.play("assets/sounds/chicacleared.ogg");
+			if(chica.visible) FlxG.sound.play("assets/sounds/chicacleared.ogg");
 			hasWeed = false;
 		}
 
