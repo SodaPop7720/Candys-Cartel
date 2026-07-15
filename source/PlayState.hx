@@ -2462,6 +2462,8 @@ class PlayState extends FlxState
 
 	function aftonStuff(elapsed:Float)
 	{
+		shopbeerprice.text = "" + InitialState.aiLevels[22];
+		
 		if(curState == 'monitor' && FlxG.mouse.overlaps(shopbeer) && FlxG.mouse.justPressed && canClick && shopbeer.visible)
 		{
 			if(money < InitialState.aiLevels[22])
