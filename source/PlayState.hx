@@ -1792,7 +1792,7 @@ class PlayState extends FlxState
 	{
 		if(InitialState.aiLevels[10] > 0)
 		{
-			if(ffoxyTime > 6) ffoxy.text = "Come see me at " + ffoxyTime + "am ;3"; else ffoxy.text = "";
+			if(ffoxyTime < 6) ffoxy.text = "Come see me at " + ffoxyTime + "am ;3"; else ffoxy.text = "";
 
 			if(curTime > (ffoxyTime * 60))
 			{
