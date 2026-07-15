@@ -2,6 +2,7 @@ package;
 
 import InitialState;
 import MenuState;
+import MortimerShader;
 import VhsShader;
 
 import flixel.FlxCamera;
@@ -26,7 +27,6 @@ class PlayState extends FlxState
 {
 	var camCamera:FlxCamera;
 	var camUI:FlxCamera;
-
 	var camShader:VhsShader;
 
 	var office:FlxSprite;
@@ -88,6 +88,17 @@ class PlayState extends FlxState
 	var cindy:FlxSprite;
 	var gregory:FlxSprite;
 	var gregorySummon:FlxSprite;
+	
+	var flumpty:FlxSprite;
+	var flumptyHead:FlxSprite;
+	var mortimerShader:MortimerShader;
+	var omc:FlxSprite;
+	var omcfish:FlxSprite;
+	var omcerror:FlxSprite;
+	var omcHitbox:FlxSprite;
+	var sans:FlxSprite;
+	var sansHitbox:FlxSprite;
+	var violet:FlxSprite;
 
 	var camSystemButton:FlxSprite;
 	var ventSystemButton:FlxSprite;
@@ -118,11 +129,21 @@ class PlayState extends FlxState
 		FlxG.cameras.add(camUI, false);
 		
 		camShader = new VhsShader();
-		camCamera.filters = [new ShaderFilter(camShader)];
+		mortimerShader = new MortimerShader();
+		camCamera.filters = [new ShaderFilter(camShader), new ShaderFilter(mortimerShader)];
 
 		office = new FlxSprite(-120, -2160).loadGraphic('assets/images/Office.png');
 		office.updateHitbox();
 		add(office);
+		
+		sans = new FlxSprite(-120).loadGraphic('assets/images/characters/gregory/sans/Yeah.png');
+		sans.updateHitbox();
+		add(sans);
+
+		sansHitbox = new FlxSprite(620, 500).makeGraphic(70, 100, FlxColor.RED);
+		sansHitbox.updateHitbox();
+		sansHitbox.alpha = 0;
+		add(sansHitbox);
 
 		helpy = new FlxSprite(600, 335).loadGraphic('assets/images/characters/helpy/Idle.png');
 		helpy.scale.set(0.3, 0.3);
@@ -167,6 +188,11 @@ class PlayState extends FlxState
 		scrapbaby.updateHitbox();
 		scrapbaby.visible = false;
 		if(InitialState.aiLevels[3] > 0) add(scrapbaby);
+
+		flumpty = new FlxSprite(200, 300).loadGraphic('assets/images/characters/gregory/flumpty/Yeah.png');
+		flumpty.updateHitbox();
+		flumpty.visible = false;
+		add(flumpty);
 		
 		toyfreddy = new FlxSprite(0, 150).loadGraphic('assets/images/characters/toyfreddy/Yeah.png');
 		toyfreddy.scale.set(0.54, 0.54);
@@ -313,17 +339,23 @@ class PlayState extends FlxState
 		bones5answer3.ID = 2;
 		add(bones5answer3);
 		
-		bear5 = new FlxSprite().loadGraphic('assets/images/characters/bear5/Yeah.png');
-		bear5.updateHitbox();
-		bear5.cameras = [camCamera];
-		bear5.visible = false;
-		if(InitialState.aiLevels[17] > 0) add(bear5);
+		flumptyHead = new FlxSprite(0, 300).loadGraphic('assets/images/characters/gregory/flumpty/Head.png');
+		flumptyHead.updateHitbox();
+		flumptyHead.cameras = [camCamera];
+		flumptyHead.visible = false;
+		add(flumptyHead);
 		
 		cindy = new FlxSprite().loadGraphic('assets/images/characters/cindy/Yeah.png');
 		cindy.updateHitbox();
 		cindy.cameras = [camCamera];
 		cindy.visible = false;
 		if(InitialState.aiLevels[23] > 0) add(cindy);
+		
+		bear5 = new FlxSprite().loadGraphic('assets/images/characters/bear5/Yeah.png');
+		bear5.updateHitbox();
+		bear5.cameras = [camCamera];
+		bear5.visible = false;
+		if(InitialState.aiLevels[17] > 0) add(bear5);
 
 		dollars = new FlxTypedGroup();
 		dollars.cameras = [camCamera];
@@ -487,6 +519,32 @@ class PlayState extends FlxState
 
 		phoneguyMusic = FlxG.sound.load('assets/sounds/phoneguy.ogg', 1, true);
 		
+		omc = new FlxSprite(100, 100).loadGraphic('assets/images/characters/gregory/omc/Yeah.png');
+		omc.scale.set(0.75, 0.75);
+		omc.updateHitbox();
+		omc.visible = false;
+		omc.cameras = [camUI];
+		add(omc);
+
+		omcfish = new FlxSprite(150, omc.y + omc.height - 40).loadGraphic('assets/images/characters/gregory/omc/Fish.png');
+		omcfish.scale.set(0.75, 0.75);
+		omcfish.updateHitbox();
+		omcfish.visible = false;
+		omcfish.cameras = [camUI];
+		add(omcfish);
+
+		omcHitbox = new FlxSprite(omc.x + (omc.width / 2), omc.y + omc.height - 40).makeGraphic(10, 10, FlxColor.RED);
+		omcHitbox.updateHitbox();
+		omcHitbox.alpha = 0;
+		omcHitbox.cameras = [camUI];
+		add(omcHitbox);
+		
+		omcerror = new FlxSprite(120, 600).loadGraphic('assets/images/characters/gregory/omc/Error.png');
+		omcerror.updateHitbox();
+		omcerror.visible = false;
+		omcerror.cameras = [camUI];
+		add(omcerror);
+
 		lolbit = new FlxSprite().loadGraphic('assets/images/characters/lolbit/BetterThanFrickbearsLolbit.png');
 		lolbit.scale.set(0.5, 0.5);
 		lolbit.updateHitbox();
@@ -505,6 +563,14 @@ class PlayState extends FlxState
 		add(elchip);
 
 		elchipMusic = FlxG.sound.load('assets/sounds/elchip.ogg', 1, true);
+
+		violet = new FlxSprite().loadGraphic('assets/images/characters/gregory/violet/Yeah.png');
+		violet.scale.set(5.15, 5.15);
+		violet.updateHitbox();
+		violet.screenCenter();
+		violet.visible = false;
+		violet.cameras = [camUI];
+		add(violet);
 
 		if (FlxG.sound.music == null) FlxG.sound.playMusic('assets/sounds/ambience.ogg', 0.7, true);
 
@@ -762,19 +828,34 @@ class PlayState extends FlxState
 	var gregoryChoice = FlxG.random.int(0, 4);
 
 	var flumptyAI = 0;
+	var flumptycamera = -1;
+	var flumptyIntervalTimer = 0.0;
+	var flumptyKillTimer = 0.0;
 
-	var mortamerAI = 0;
+	var mortimerAI = 0;
+	var mortimercamera = -1;
+	var mortimerIntervalTimer = 0.0;
+	var mortimerLookTimer = 0.0;
 
 	var omcAI = 0;
+	var omcIntervalTimer = 0.0;
+	var omcChudTimer = 0.0;
+	var omcCamTimer = 0.0;
+	var omcfishspeed = 500;
 
 	var sansAI = 0;
+	var sansProgress = 0.0;
+	var sansProgressed = false;
+	var sansKillState = false;
 
 	var violetAI = 0;
 
 	override public function update(elapsed:Float)
 	{
-		curTime += elapsed;
+		if(mortimercamera < 0) curTime += elapsed;
 		curTimeTxt.text = FlxStringUtil.formatTime(curTime, true);
+		
+		violet.visible = false;
 
 		if(FlxG.mouse.justPressed && canClick && curState == 'office')
 		{
@@ -821,7 +902,7 @@ class PlayState extends FlxState
 
 		if(FlxG.mouse.overlaps(panel))
 		{
-			if(canClick && flipIt)
+			if(canClick && flipIt && !omcerror.visible)
 			{
 				FlxG.sound.play("assets/sounds/flip.ogg");
 				canClick = false;
@@ -911,6 +992,11 @@ class PlayState extends FlxState
 		aftonStuff(elapsed);
 		cindyStuff(elapsed);
 		gregoryStuff(elapsed);
+		flumptyStuff(elapsed);
+		mortimerStuff(elapsed);
+		omcStuff(elapsed);
+		sansStuff(elapsed);
+		violetStuff(elapsed);
 
 		dollars.forEach(function(shit:FlxSprite) 
 		{
@@ -2433,6 +2519,7 @@ class PlayState extends FlxState
 
 		if(curState == 'monitor' && FlxG.mouse.overlaps(cindy) && FlxG.mouse.justPressed && canClick && cindy.visible)
 		{
+			cindyKillTimer = 0;
 			cindy.visible = false;
 			cindycamera = -1;
 			money += 1;
@@ -2462,7 +2549,7 @@ class PlayState extends FlxState
 			if(MenuState.rehabOn)
 			{
 				flumptyAI = 1;
-				mortamerAI = 1;
+				mortimerAI = 1;
 				omcAI = 1;
 				sansAI = 1;
 				violetAI = 1;
@@ -2472,7 +2559,7 @@ class PlayState extends FlxState
 				switch(gregoryChoice)
 				{
 					case 0: flumptyAI = 1;
-					case 1: mortamerAI = 1;
+					case 1: mortimerAI = 1;
 					case 2: omcAI = 1;
 					case 3: sansAI = 1;
 					case 4: violetAI = 1;
@@ -2484,6 +2571,228 @@ class PlayState extends FlxState
 			gregory.alpha = 0;
 			gregorySummon.alpha = 0;
 		}
+	}
+
+	function flumptyStuff(elapsed:Float)
+	{
+		if(flumptyAI > 0)
+		{
+			flumptyIntervalTimer += elapsed;
+			if(flumptyIntervalTimer > 14)
+			{
+				flumptyIntervalTimer = elapsed;
+				if(!viewingVents && curState == 'monitor')
+				{
+					flumpty.visible = true;
+					flumptycamera = FlxG.random.int(0, 12);
+					FlxG.sound.play("assets/sounds/flumpty.ogg");
+				}
+			}
+
+			if(flumptycamera == curCam && !viewingVents)
+			{
+				flumptyHead.visible = true;
+			}
+			else
+			{
+				flumptyHead.visible = false;
+			}
+
+			if(flumptycamera > -1)
+			{
+				flumptyKillTimer += elapsed;
+			}
+
+			if(curState == 'monitor' && FlxG.mouse.overlaps(flumptyHead) && FlxG.mouse.justPressed && canClick && flumptyHead.visible)
+			{
+				flumptyKillTimer = 0;
+				flumpty.visible = false;
+				flumptycamera = -1;
+				money += 1;
+				FlxG.sound.play("assets/sounds/money.ogg");
+			}
+
+			if(flumptyKillTimer > 10)
+			{
+				whoKilledU = 25;
+				FlxG.switchState(LoseState.new);
+			}
+		}
+	}
+
+	function mortimerStuff(elapsed:Float)
+	{
+		if(mortimerAI > 0)
+		{
+			if(curState == 'office')
+			{
+				mortimerIntervalTimer += elapsed;
+				if(mortimerIntervalTimer > 119)
+				{
+					mortimerIntervalTimer = elapsed;
+					if(!viewingVents)
+					{
+						mortimercamera = FlxG.random.int(0, 12);
+						FlxG.sound.play("assets/sounds/mortimer.ogg");
+					}
+				}
+			}
+
+			if(mortimercamera == curCam && !viewingVents)
+			{
+				mortimerLookTimer += elapsed;
+				mortimerShader.setGrayness(1.0);
+			}
+			else
+			{
+				mortimerShader.setGrayness(0.0);
+			}
+
+			if(mortimerLookTimer > 1)
+			{
+				mortimerLookTimer = 0;
+				mortimercamera = -1;
+				money += 1;
+			}
+		}
+	}
+
+	function omcStuff(elapsed:Float)
+	{
+		if(omcAI > 0)
+		{
+			omcIntervalTimer += elapsed;
+			if(omcIntervalTimer > 12)
+			{
+				omcIntervalTimer = elapsed;
+				if(!omcerror.visible)
+				{
+					omc.visible = true;
+					omcfish.visible = true;
+				}
+			}
+
+			if(omc.visible)
+			{
+				omcChudTimer += elapsed;
+				if(FlxG.keys.justPressed.C)
+				{
+					omcChudTimer = 0;
+					omcIntervalTimer -= 15;
+					omc.visible = false;
+					omcfish.visible = false;
+
+					if(omcfish.overlaps(omcHitbox))
+					{
+						FlxG.sound.play("assets/sounds/omcclear.ogg");
+					}
+					else
+					{
+						omcerror.visible = true;
+						omcCamTimer = 0;
+					}
+				}
+			}
+
+			if(omcChudTimer > 5)
+			{
+				omc.visible = false;
+				omcfish.visible = false;
+				omcerror.visible = true;
+				omcCamTimer = 0;
+			}
+
+			omcCamTimer += elapsed;
+			if(omcCamTimer > 10)
+			{
+				omcerror.visible = false;
+			}
+
+			omcfish.x += omcfishspeed * elapsed;
+
+			if (omcfish.x <= 150)
+			{
+				omcfish.x = 150;
+				omcfishspeed = -omcfishspeed;
+				omcfish.flipX = false;
+
+				if(omc.visible) FlxG.sound.play("assets/sounds/omc.ogg");
+			}
+			else if (omcfish.x >= 410 - omcfish.width)
+			{
+				omcfish.x = 410 - omcfish.width;
+				omcfishspeed = -omcfishspeed;
+				omcfish.flipX = true;
+
+				if(omc.visible) FlxG.sound.play("assets/sounds/omc.ogg");
+			}
+			
+			if(curState == 'monitor' && omcerror.visible)
+			{
+				FlxG.sound.play("assets/sounds/flip.ogg");
+				canClick = false;
+				monitor.visible = true;
+				showCamShit();
+				monitor.animation.play('flip', true);
+				curState = '';
+				new FlxTimer().start(0.33, function(_) {
+					curState = 'office';
+					canClick = true;
+				});
+			}
+		}
+	}
+
+	function sansStuff(elapsed:Float)
+	{
+		if(sansAI > 0)
+		{
+			if(curState == 'monitor')
+			{
+				sansProgress += elapsed * 2;
+			}
+			else
+			{
+				sansProgress += elapsed;
+			}
+
+			if(sansProgress > 18)
+			{
+				sansProgress = 0;
+				if(curState == 'monitor')
+				{
+					sansProgressed = true;
+					sans.loadGraphic('assets/images/characters/gregory/sans/Kill.png');
+				}
+			}
+
+			if(curState == 'office' && sansProgressed)
+			{
+				sansProgressed = false;
+				sansKillState = true;
+			}
+
+			if(FlxG.mouse.justPressed && canClick && curState == 'office' && FlxG.mouse.overlaps(sansHitbox) && sansKillState)
+			{
+				sansKillState = false;
+				sans.loadGraphic('assets/images/characters/gregory/sans/Yeah.png');
+			}
+
+			if(sansKillState && curState == 'monitor')
+			{
+				whoKilledU = 28;
+				FlxG.switchState(LoseState.new);
+			}
+		}
+		else
+		{
+			sans.visible = false;
+		}
+	}
+
+	function violetStuff(elapsed:Float)
+	{
+		if(violetAI > 0 && FlxG.random.int(0, 1000) == 0) violet.visible = true;
 	}
 
 	function createMoney()

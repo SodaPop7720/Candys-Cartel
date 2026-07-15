@@ -132,7 +132,26 @@ Gregory on Gambling:
 
 -- GREGORY CHARACTERS --
 
+Flumpty on the Flu:
+* He will appear in the office and want you to find his head
+* Find his head and click on it on the cameras to avoid his attack
 
+Mortimer on Melatonin:
+* He will appear, stopping time from progressing
+* Find the black and white camera and press space to resume time
+
+Old Man Consequences on Ozempic:
+* A minigame will appear where you must press C to catch a fish
+* Failure to catch a fish will result in you being unable to use cams for 10 seconds
+
+Sans on a Suitcase Full of Pepsi:
+* He will be under your desk next to a suitcase
+* If he appears on top of the suitcase after a cam flip, click on him to reset him
+* Flipping the monitor up when he is on the suitcase will result in instant death
+
+Violet on Vape:
+* She flashes randomly on screen for 1 frame
+* Just ignore her
 
 -- REHAB MECHANICS --
 
