@@ -2698,6 +2698,8 @@ class PlayState extends FlxState
 
 			if(omcChudTimer > 5)
 			{
+				omcChudTimer = 0;
+				omcIntervalTimer -= 15;
 				omc.visible = false;
 				omcfish.visible = false;
 				omcerror.visible = true;
