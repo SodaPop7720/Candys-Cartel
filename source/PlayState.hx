@@ -34,6 +34,8 @@ class PlayState extends FlxState
     var moneyTxt:FlxText;
     var temperatureTxt:FlxText;
     var powerTxt:FlxText;
+	
+	var skittles:FlxSprite; // rest in peace Mixlas <3
 
 	var camButtons:FlxTypedGroup<FlxSprite>;
 	var dollars:FlxTypedGroup<FlxSprite>;
@@ -135,6 +137,10 @@ class PlayState extends FlxState
 		office = new FlxSprite(-120, -2160).loadGraphic('assets/images/Office.png');
 		office.updateHitbox();
 		add(office);
+
+		skittles = new FlxSprite(-180, 30).loadGraphic('assets/images/Skittles.png');
+		skittles.updateHitbox();
+		add(skittles);
 		
 		sans = new FlxSprite(-120).loadGraphic('assets/images/characters/gregory/sans/Yeah.png');
 		sans.updateHitbox();
@@ -1526,7 +1532,7 @@ class PlayState extends FlxState
 			if(scrapbabyIntervalTimer > 3)
 			{
 				scrapbabyIntervalTimer = elapsed;
-				if(FlxG.random.int(1, 60) < InitialState.aiLevels[3]) 
+				if(FlxG.random.int(1, 60) < InitialState.aiLevels[3] && !scrapbaby.visible) 
 				{
 					scrapbaby.visible = true;
 					FlxG.sound.play("assets/sounds/appear.ogg");
@@ -2465,7 +2471,7 @@ class PlayState extends FlxState
 
 	function aftonStuff(elapsed:Float)
 	{
-		shopbeerprice.text = "" + InitialState.aiLevels[22];
+		shopbeerprice.text = "$" + InitialState.aiLevels[22];
 		
 		if(curState == 'monitor' && FlxG.mouse.overlaps(shopbeer) && FlxG.mouse.justPressed && canClick && shopbeer.visible)
 		{
@@ -2617,7 +2623,7 @@ class PlayState extends FlxState
 				FlxG.sound.play("assets/sounds/money.ogg");
 			}
 
-			if(flumptyKillTimer > 10)
+			if(flumptyKillTimer > 15)
 			{
 				whoKilledU = 25;
 				FlxG.switchState(LoseState.new);
