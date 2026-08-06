@@ -587,6 +587,8 @@ class PlayState extends FlxState
 			camUI.color = FlxColor.RED;
 		}
 
+		if(MenuState.fentOn) FlxG.timeScale = 4.0;
+
 		super.create();
 
 		camUI.flash(FlxColor.BLACK, 2);

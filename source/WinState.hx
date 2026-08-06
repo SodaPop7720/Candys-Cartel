@@ -19,6 +19,8 @@ class WinState extends FlxState
 
 	override public function create()
 	{
+		FlxG.timeScale = 1.0;
+
 		win = new FlxSprite();
 		win.frames = FlxAtlasFrames.fromSparrow('assets/images/6AM.png', 'assets/images/6AM.xml');
 		win.animation.addByPrefix('five', 'five', 12, false);

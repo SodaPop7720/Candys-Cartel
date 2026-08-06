@@ -24,6 +24,8 @@ class LoseState extends FlxState
 
 	override public function create()
 	{
+		FlxG.timeScale = 1.0;
+		
 		character = new FlxSprite().loadGraphic("assets/images/icons/" + PlayState.whoKilledU + ".png");
 		character.screenCenter();
 		character.y += 120;
