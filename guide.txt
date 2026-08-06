@@ -19,7 +19,7 @@
 -- BASE CHARACTERS --
 
 Candy on Cocaine:
-* He starts in cam 1 and will randomly move around the map
+* He starts in the stage camera and will randomly move around the map
 * If he moves to either hallway or the window, close the corresponding door
 * If he moves to his stash, he will move 4 times faster
 * He can be lured to adjacent cameras with the lure
@@ -65,7 +65,7 @@ Marionette on Marijuana:
 * Click the 'reset music' button on that camera to reset the bar
 
 Funtime Foxy on Fetichinni:
-* On the Funtime Cove 1 camera, he will request you to see him on that camera at a certain time
+* On the Funtime Cove camera, he will request you to see him on that camera at a certain time
 * Failing to see him in time will result in a death
 * He will only want to be seen twice per night
 

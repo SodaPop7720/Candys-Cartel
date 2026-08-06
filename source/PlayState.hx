@@ -1026,7 +1026,7 @@ class PlayState extends FlxState
 
 		if(curState == 'monitor' && FlxG.mouse.overlaps(shopburger) && FlxG.mouse.justPressed && canClick && shopburger.visible)
 		{
-			if(money < 10)
+			if(money < 5)
 			{
 				FlxG.sound.play("assets/sounds/notEnough.ogg");
 			}
@@ -1034,14 +1034,14 @@ class PlayState extends FlxState
 			{
 				FlxG.sound.play("assets/sounds/buy.ogg");
 				FlxG.sound.play("assets/sounds/buy.ogg");
-				money -= 10;
+				money -= 5;
 				hasBurger = true;
 			}
 		}
 
 		if(curState == 'monitor' && FlxG.mouse.overlaps(shopweed) && FlxG.mouse.justPressed && canClick && shopweed.visible)
 		{
-			if(money < 10)
+			if(money < 5)
 			{
 				FlxG.sound.play("assets/sounds/notEnough.ogg");
 			}
@@ -1049,7 +1049,7 @@ class PlayState extends FlxState
 			{
 				FlxG.sound.play("assets/sounds/buy.ogg");
 				FlxG.sound.play("assets/sounds/buy.ogg");
-				money -= 10;
+				money -= 5;
 				hasWeed = true;
 			}
 		}
@@ -1578,11 +1578,11 @@ class PlayState extends FlxState
 
 		if(toyfreddy.visible) toyfreddyKillTimer += elapsed;
 
-		if(hasBurger)
+		if(hasBurger && toyfreddy.visible)
 		{
 			toyfreddyKillTimer = 0;
+			FlxG.sound.play("assets/sounds/toyfreddycleared.ogg");
 			toyfreddy.visible = false;
-			if(toyfreddy.visible) FlxG.sound.play("assets/sounds/toyfreddycleared.ogg");
 			hasBurger = false;
 		}
 
@@ -1834,7 +1834,7 @@ class PlayState extends FlxState
 
 		if(lolbit.visible)
 		{
-			if(FlxG.keys.justPressed.L)
+			if(FlxG.keys.justPressed.L || FlxG.keys.justPressed.Q)
 			{
 				if(lolbitOPressed)
 				{
@@ -1850,7 +1850,7 @@ class PlayState extends FlxState
 					lolbitLPressed = true;
 				}
 			}
-			if(FlxG.keys.justPressed.O && lolbitLPressed)
+			if((FlxG.keys.justPressed.O || FlxG.keys.justPressed.E) && lolbitLPressed)
 			{
 				lolbitOPressed = true;
 			}
@@ -2032,11 +2032,11 @@ class PlayState extends FlxState
 
 		if(chica.visible) chicaKillTimer += elapsed;
 
-		if(hasWeed)
+		if(hasWeed && chica.visible)
 		{
 			chicaKillTimer = 0;
+			FlxG.sound.play("assets/sounds/chicacleared.ogg");
 			chica.visible = false;
-			if(chica.visible) FlxG.sound.play("assets/sounds/chicacleared.ogg");
 			hasWeed = false;
 		}
 
