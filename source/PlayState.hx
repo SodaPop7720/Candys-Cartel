@@ -256,7 +256,7 @@ class PlayState extends FlxState
 		shopburger.cameras = [camCamera];
 		add(shopburger);
 		
-		shopburgerprice = new FlxText(100, 70, 200, "$10");
+		shopburgerprice = new FlxText(100, 70, 200, "$5");
 		shopburgerprice.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		shopburgerprice.borderSize = 2;
 		shopburgerprice.cameras = [camCamera];
@@ -268,7 +268,7 @@ class PlayState extends FlxState
 		shopweed.cameras = [camCamera];
 		add(shopweed);
 		
-		shopweedprice = new FlxText(100, 230, 200, "$10");
+		shopweedprice = new FlxText(100, 230, 200, "$5");
 		shopweedprice.setFormat("assets/fonts/OCRAEXT.TTF", 30, FlxColor.WHITE, "left", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		shopweedprice.borderSize = 2;
 		shopweedprice.cameras = [camCamera];
@@ -1176,11 +1176,18 @@ class PlayState extends FlxState
 		}
 		
 		if(FlxG.keys.justPressed.F2) FlxG.switchState(PlayState.new);
+		if(FlxG.keys.justPressed.ESCAPE) FlxG.switchState(MenuState.new);
 
 		super.update(elapsed);
 		camShader.update(elapsed);
 
 		if(curTime > 360) FlxG.switchState(WinState.new);
+	}
+
+	override public function destroy()
+	{
+		FlxG.sound.music.stop();
+		FlxG.sound.music = null;
 	}
 
 	function showCamShit()
@@ -1373,7 +1380,16 @@ class PlayState extends FlxState
 			{
 				freddyRunning = true;
 				freddyDoor = FlxG.random.int(0, 1);
-				if(freddyDoor == 0) FlxG.sound.play("assets/sounds/fofrunningleft.ogg"); else FlxG.sound.play("assets/sounds/fofrunningright.ogg");
+				if(freddyDoor == 0)
+				{
+					FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
+					FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
+				}
+				else 
+				{
+					FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
+					FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
+				}
 			}
 		}
 
@@ -1407,6 +1423,7 @@ class PlayState extends FlxState
 						{
 							freddyGoingAround = true;
 							FlxG.sound.play("assets/sounds/fofrunningright.ogg");
+							FlxG.sound.play("assets/sounds/fofrunningright.ogg");
 							freddyDoor = 1;
 						}
 						else
@@ -1438,6 +1455,7 @@ class PlayState extends FlxState
 						if(MenuState.rehabOn)
 						{
 							freddyGoingAround = true;
+							FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
 							FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
 							freddyDoor = 0;
 						}
@@ -1765,7 +1783,7 @@ class PlayState extends FlxState
 			}
 		}
 
-		if(FlxG.keys.justPressed.ENTER || FlxG.keys.justPressed.SPACE)
+		if(FlxG.keys.justPressed.ENTER || FlxG.keys.justPressed.SPACE || FlxG.keys.justPressed.SHIFT)
 		{
 			if(elchip.visible)
 			{
@@ -1948,8 +1966,11 @@ class PlayState extends FlxState
 		if(curState == 'monitor' && gfreddyInOffice)
 		{
 			gfreddyKillTimer = 0;
-			gfreddyInOffice = false;
 			gfreddy.visible = false;
+		}
+		if(curState == 'office' && !gfreddy.visible)
+		{
+			gfreddyInOffice = false;
 		}
 
 		if(gfreddyKillTimer > 3)
