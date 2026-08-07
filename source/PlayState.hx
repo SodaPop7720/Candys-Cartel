@@ -1387,8 +1387,8 @@ class PlayState extends FlxState
 				}
 				else 
 				{
-					FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
-					FlxG.sound.play("assets/sounds/fofrunningleft.ogg");
+					FlxG.sound.play("assets/sounds/fofrunningright.ogg");
+					FlxG.sound.play("assets/sounds/fofrunningright.ogg");
 				}
 			}
 		}
