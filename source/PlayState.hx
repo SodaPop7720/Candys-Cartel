@@ -1683,7 +1683,7 @@ class PlayState extends FlxState
 
 		if(curState == 'office' && FlxG.mouse.overlaps(vinnie))
 		{
-			vinnieAnger -= 1;
+			vinnieAnger -= 1000 * elapsed;
 		}
 
 		if(vinnieAnger > 500)
