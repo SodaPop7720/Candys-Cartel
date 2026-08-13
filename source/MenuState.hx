@@ -227,7 +227,7 @@ class MenuState extends FlxState
 		add(challengeTxt);
 		
 		controlsTxt = new FlxText(990, 440, 270, "Menu Controls:\n\nClick an icon to select it\nLeft and right: Change Selected Characters AI (Max is 30)
-			Up and Down: Change Challenge\nR: Set All 0\nENTER: Start Game");
+			Up and Down: Change Challenge\nR: Set All 0\nM: Toggle Menu Music\nENTER: Start Game");
 			
 		controlsTxt.setFormat("assets/fonts/OCRAEXT.TTF", 20, FlxColor.WHITE, "left");
 		add(controlsTxt);
@@ -245,6 +245,8 @@ class MenuState extends FlxState
 	var curSelected = 0;
 	var curChallenge = 7;
 	var hovering = false;
+
+	var musicMuted = false;
 
 	public static var rehabOn = false;
 	public static var fentOn = false;
@@ -314,9 +316,11 @@ class MenuState extends FlxState
 		}
 
 		setChallenge();
+		
+		if (FlxG.keys.justPressed.M) musicMuted = !musicMuted;
 
 		FlxG.camera.color = FlxColor.WHITE;
-		FlxG.sound.music.volume = 1;
+		FlxG.sound.music.volume = musicMuted ? 0 : 1;
 		rehabOn = false;
 
 		if(curChallenge == 6)
