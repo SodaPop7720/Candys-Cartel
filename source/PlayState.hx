@@ -1396,18 +1396,10 @@ class PlayState extends FlxState
 		if(freddyRunning)
 		{
 			freddyKillTimer += elapsed;
-		}
-
-		if(freddyKillTimer > 2) 
-		{
+			
 			if(freddyDoor == 0)
 			{
-				if(!ldoorClosed)
-				{
-					whoKilledU = 1;
-					FlxG.switchState(LoseState.new);
-				}
-				else
+				if(ldoorClosed)
 				{
 					FlxG.sound.play("assets/sounds/bonk.ogg");
 					money += 1;
@@ -1435,12 +1427,7 @@ class PlayState extends FlxState
 			}
 			else
 			{
-				if(!rdoorClosed)
-				{
-					whoKilledU = 1;
-					FlxG.switchState(LoseState.new);
-				}
-				else
+				if(rdoorClosed)
 				{
 					FlxG.sound.play("assets/sounds/bonk.ogg");
 					money += 1;
@@ -1466,6 +1453,12 @@ class PlayState extends FlxState
 					}
 				}
 			}
+		}
+
+		if(freddyKillTimer > 2) 
+		{
+			whoKilledU = 1;
+			FlxG.switchState(LoseState.new);
 		}
 	}
 
@@ -1825,7 +1818,7 @@ class PlayState extends FlxState
 
 			if(curTime > (ffoxyTime * 60))
 			{
-				if(curCam == 7 && curState == 'monitor') 
+				if(curCam == 7) 
 				{
 					ffoxyTime += MenuState.rehabOn ? 1 : 3;
 					money += 1;
@@ -2537,14 +2530,7 @@ class PlayState extends FlxState
 			}
 		}
 
-		if(cindycamera == curCam && !viewingVents)
-		{
-			cindy.visible = true;
-		}
-		else
-		{
-			cindy.visible = false;
-		}
+		cindy.visible = false;
 
 		if(cindycamera > -1)
 		{
